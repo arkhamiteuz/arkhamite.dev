@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05060b">
-<title>30.12 · Sevinch</title>
+<title>30.12 · Sevinchim</title>
 <style>
   :root {
     --bg-deep: #05060b;
@@ -764,7 +764,7 @@
     </svg>
   </div>
   <button class="x" id="sevX" type="button" aria-label="Yopish">✕</button>
-  <div class="cap">Qaysi tilda aytsam ham, ma’nosi bitta:<br>seni sevaman, Sevinch. 30.12</div>
+  <div class="cap">Qaysi tilda aytsam ham, ma’nosi bitta:<br>seni sevaman, Sevinchim. 30.12</div>
 </div>
 
 <script>
@@ -809,7 +809,7 @@
       type: 'text',
       eyebrow: 'sokinlik',
       lead: 'Sen mendan yaxshi bilasan: yetishmayotgan narsa topilmaguncha, butun tizim bezovta bo‘ladi.',
-      sub: 'Sen yonimda bo‘lganingda esa ichimdagi hamma shovqin pasayadi — go‘yo butun borlig‘im o‘ziga kerakli narsani nihoyat topgandek tinchlanadi.',
+      sub: 'Sen yonimda bo‘lganingda esa ichimdagi hamma shovqin pasayadi — xuddi organizm uzoq yetishmayotgan vitaminini nihoyat topgandek: hamma tizim joyiga tushadi, borlig‘im tinchlanadi. Sen mening eng kerakli ozuqamsan, Sevinchim.',
       notes: [369.99, 440.00, 554.37]
     },
     {
@@ -842,7 +842,7 @@
       type: 'finale',
       date: '30.12',
       eyebrow: 'tanishgan kunimiz',
-      note: 'Borliging uchun rahmat, Sevinch. Hayotimga kirib, uni sokinlik, ma’no va o‘zingdek yorug‘likka to‘ldirganing uchun. 30-dekabr — mening eng chiroyli boshlanishim.',
+      note: 'Borliging uchun rahmat, Sevinchim. Hayotimga kirib, uni sokinlik, ma’no va o‘zingdek yorug‘likka to‘ldirganing uchun. 30-dekabr — mening eng chiroyli boshlanishim.',
       notes: [293.66, 369.99, 440.00, 587.33, 739.99],
       special: 'meteor'
     }
@@ -1415,6 +1415,7 @@
         btnGroup.appendChild(btn);
         btnGroup.appendChild(lastBtn);
         actionArea.appendChild(btnGroup);
+        setTimeout(() => { if (!answeredYes && document.body.contains(actionArea)) onAnswerYes(actionArea); }, 3000);
       }
     } else {
       el.innerHTML = `
@@ -1903,7 +1904,7 @@
   play();musicTimer=setInterval(play,3400);}
  function open(){ov.style.display='block';
   const fr=document.getElementById('sev2frame');
-  if(!fr.src)fr.src='https://priznanie.up.railway.app/U2V2aW5jaA';
+  if(!fr.src)fr.src='https://priznanie.up.railway.app/U2V2aW5jaGlt';
   document.querySelector('#sev2 .hint2').style.display='none';
   cap.style.display='none';}
  function close(){ov.style.display='none';cancelAnimationFrame(raf);
