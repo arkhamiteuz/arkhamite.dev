@@ -172,24 +172,24 @@
     gap: 18px;
     opacity: 0;
     transform: translateY(16px);
-    filter: blur(5px);
-    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.85s ease;
-    will-change: opacity, transform, filter;
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .beat--finale {
+    gap: 12px;
   }
 
   .beat.visible {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 
   .beat.leaving {
     opacity: 0;
     transform: translateY(-14px);
-    filter: blur(4px);
-    transition: opacity 0.34s ease, transform 0.36s ease, filter 0.34s ease;
+    transition: opacity 0.32s ease, transform 0.34s ease;
   }
 
   .eyebrow {
@@ -284,7 +284,7 @@
   }
 
   .final-date {
-    font-size: clamp(4.1rem, 18vw, 7.2rem);
+    font-size: clamp(3.8rem, 16vw, 6.8rem);
     font-weight: 400;
     line-height: 0.98;
     letter-spacing: 0.06em;
@@ -292,8 +292,37 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 8px 34px rgba(228, 190, 116, 0.3));
-    margin-bottom: 2px;
+    margin-bottom: 0;
+  }
+
+  .finale-heart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(54px, 14vw, 72px);
+    height: clamp(50px, 13vw, 66px);
+    margin: 4px 0 2px;
+    z-index: 2;
+  }
+
+  .finale-heart::before {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 42, 85, 0.45) 0%, rgba(255, 42, 85, 0.14) 48%, transparent 72%);
+    pointer-events: none;
+    animation: heartGlow 1.35s ease-in-out infinite;
+  }
+
+  .finale-heart svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: heartBeat 1.35s ease-in-out infinite;
+    will-change: transform;
   }
 
   .final-note {
@@ -501,8 +530,22 @@
   }
 
   @keyframes answerBloom {
-    0% { opacity: 0; transform: translateY(14px) scale(0.97); filter: blur(4px); }
-    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.18); }
+    28% { transform: scale(1.02); }
+    42% { transform: scale(1.14); }
+    70% { transform: scale(1); }
+  }
+
+  @keyframes heartGlow {
+    0%, 100% { opacity: 0.65; transform: scale(0.94); }
+    14% { opacity: 1; transform: scale(1.12); }
+    42% { opacity: 0.95; transform: scale(1.08); }
   }
 
   .action-buttons {
@@ -555,151 +598,116 @@
     font-size: clamp(0.95rem, 3.5vw, 1.04rem);
   }
 
-  .love-overlay {
+  #sevOverlay {
     position: fixed;
     inset: 0;
-    z-index: 50;
-    background: #020307;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    z-index: 999;
+    display: none;
     overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, #7a1030 0%, #4a081d 55%, #2b0410 100%);
     touch-action: manipulation;
   }
 
-  .love-overlay.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+  #sevOverlay.open {
+    display: block;
   }
 
-  #loveCanvas {
+  #sevCv {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     display: block;
-    cursor: pointer;
+    z-index: 1;
   }
 
-  .love-top {
+  .sev-heart {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    left: 50%;
+    top: 47%;
+    transform: translate(-50%, -50%);
+    width: clamp(88px, 24vw, 134px);
+    height: clamp(82px, 22vw, 124px);
     z-index: 2;
+    pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding:
-      calc(env(safe-area-inset-top, 0px) + 22px)
-      56px
-      12px;
-    pointer-events: none;
   }
 
-  .love-kicker {
-    font-family: var(--sans);
-    font-size: clamp(10.5px, 2.8vw, 12px);
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: rgba(244, 214, 152, 0.82);
-    text-align: center;
-    text-shadow: 0 0 18px rgba(228, 190, 116, 0.32);
-    opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity 0.9s ease 0.25s, transform 0.9s ease 0.25s;
-  }
-
-  .love-overlay.open .love-kicker {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .love-close {
+  .sev-heart::before {
+    content: '';
     position: absolute;
-    right: clamp(16px, 4vw, 28px);
-    top: calc(env(safe-area-inset-top, 0px) + 16px);
-    width: 34px;
-    height: 34px;
+    inset: -34px;
     border-radius: 50%;
-    background: rgba(244, 237, 224, 0.05);
-    border: 1px solid rgba(228, 190, 116, 0.22);
-    color: var(--cream-soft);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    pointer-events: auto;
-    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+    background: radial-gradient(circle, rgba(255, 36, 78, 0.52) 0%, rgba(180, 12, 52, 0.22) 48%, transparent 72%);
+    animation: heartGlow 1.35s ease-in-out infinite;
   }
 
-  .love-close:hover {
-    color: var(--gold-bright);
-    border-color: rgba(228, 190, 116, 0.55);
-    background: rgba(228, 190, 116, 0.1);
+  .sev-heart svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: heartBeat 1.35s ease-in-out infinite;
+    will-change: transform;
   }
 
-  .love-close:active {
-    transform: scale(0.92);
-  }
-
-  .love-close svg {
-    width: 14px;
-    height: 14px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .love-bottom {
+  #sevOverlay .cap {
     position: absolute;
-    bottom: 0;
     left: 0;
     right: 0;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding:
-      12px
-      clamp(20px, 6vw, 44px)
-      calc(env(safe-area-inset-bottom, 0px) + 26px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 30px);
+    z-index: 3;
+    text-align: center;
+    color: #ffd9e2;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 1.6;
+    padding: 0 26px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
     pointer-events: none;
   }
 
-  .love-caption {
-    font-family: var(--serif);
-    font-size: clamp(0.96rem, 3.6vw, 1.16rem);
-    font-style: italic;
-    line-height: 1.62;
-    letter-spacing: 0.02em;
-    color: rgba(246, 238, 224, 0.86);
-    text-align: center;
-    max-width: 520px;
-    text-wrap: balance;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.85);
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 1.1s ease 0.55s, transform 1.1s ease 0.55s;
+  #sevOverlay .x {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 18px);
+    right: 20px;
+    z-index: 4;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 217, 226, 0.42);
+    background: rgba(0, 0, 0, 0.28);
+    color: #ffd9e2;
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
   }
 
-  .love-overlay.open .love-caption {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (max-height: 640px) {
+  @media (max-height: 700px) {
     .stage {
-      padding-top: 78px;
+      padding-top: clamp(72px, 12vh, 96px);
     }
     .beat {
-      gap: 12px;
+      gap: 11px;
+    }
+    .beat--finale {
+      gap: 8px;
     }
     .final-date {
-      font-size: clamp(3.2rem, 14vw, 5rem);
+      font-size: clamp(3rem, 13vw, 4.6rem);
+    }
+    .finale-heart {
+      width: 48px;
+      height: 44px;
+      margin: 2px 0;
+    }
+    .action-area {
+      min-height: 84px;
+      margin-top: 6px;
     }
   }
 </style>
@@ -741,17 +749,22 @@
   </footer>
 </main>
 
-<div class="love-overlay" id="loveOverlay" aria-hidden="true" role="dialog" aria-label="40 tilda sevaman">
-  <canvas id="loveCanvas"></canvas>
-  <header class="love-top">
-    <span class="love-kicker">40 tilda sevaman</span>
-    <button class="love-close" id="loveCloseBtn" type="button" aria-label="Yopish">
-      <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-  </header>
-  <footer class="love-bottom">
-    <p class="love-caption">Qaysi tilda aytsam ham, ma'nosi bitta: seni sevaman. 30.12</p>
-  </footer>
+<div id="sevOverlay" aria-hidden="true" role="dialog" aria-label="40 tilda sevaman">
+  <canvas id="sevCv"></canvas>
+  <div class="sev-heart" aria-hidden="true">
+    <svg viewBox="0 0 32 29.6" focusable="false">
+      <defs>
+        <linearGradient id="shGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff7a99"/>
+          <stop offset="50%" stop-color="#ff1f4b"/>
+          <stop offset="100%" stop-color="#a80a30"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#shGrad)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+    </svg>
+  </div>
+  <button class="x" id="sevX" type="button" aria-label="Yopish">✕</button>
+  <div class="cap">Qaysi tilda aytsam ham, ma’nosi bitta:<br>seni sevaman, Sevinch. 30.12</div>
 </div>
 
 <script>
@@ -861,10 +874,10 @@
     return el;
   });
 
-  // --- Soft WebAudio Felt-Piano / Celestial Harp Engine ---
+  // --- Lightweight Shared WebAudio Felt-Piano Engine ---
   let audioCtx = null;
   let masterGain = null;
-  let delayNode = null;
+  let masterFilter = null;
 
   function initAudio() {
     if (!audioCtx) {
@@ -872,29 +885,14 @@
       if (!AC) return null;
       audioCtx = new AC();
 
+      masterFilter = audioCtx.createBiquadFilter();
+      masterFilter.type = 'lowpass';
+      masterFilter.frequency.value = 1850;
+
       masterGain = audioCtx.createGain();
       masterGain.gain.value = soundEnabled ? 0.55 : 0;
 
-      // Warm midnight echo bus
-      delayNode = audioCtx.createDelay(1.2);
-      delayNode.delayTime.value = 0.34;
-
-      const feedback = audioCtx.createGain();
-      feedback.gain.value = 0.32;
-
-      const wetFilter = audioCtx.createBiquadFilter();
-      wetFilter.type = 'lowpass';
-      wetFilter.frequency.value = 1350;
-
-      const wetGain = audioCtx.createGain();
-      wetGain.gain.value = 0.34;
-
-      delayNode.connect(wetFilter);
-      wetFilter.connect(feedback);
-      feedback.connect(delayNode);
-      wetFilter.connect(wetGain);
-      wetGain.connect(masterGain);
-
+      masterFilter.connect(masterGain);
       masterGain.connect(audioCtx.destination);
     }
     if (audioCtx.state === 'suspended') {
@@ -903,64 +901,50 @@
     return audioCtx;
   }
 
-  function playNote(freq, delayOffset = 0, peakGain = 0.14, duration = 2.8) {
+  function playNote(freq, delayOffset = 0, peakGain = 0.14, duration = 2.4, wave = 'sine') {
     if (!soundEnabled) return;
     const ctx = initAudio();
     if (!ctx) return;
 
     const now = ctx.currentTime + delayOffset;
-
-    const osc1 = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
+    const osc = ctx.createOscillator();
     const noteGain = ctx.createGain();
-    const filter = ctx.createBiquadFilter();
 
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(freq, now);
-
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(freq * 2, now);
-
-    const osc2Gain = ctx.createGain();
-    osc2Gain.gain.setValueAtTime(0.16, now);
-
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(Math.min(freq * 4.2, 2400), now);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 520), now + duration * 0.75);
+    osc.type = wave;
+    osc.frequency.setValueAtTime(freq, now);
 
     noteGain.gain.setValueAtTime(0.0001, now);
-    noteGain.gain.linearRampToValueAtTime(peakGain, now + 0.032);
+    noteGain.gain.linearRampToValueAtTime(peakGain, now + 0.03);
     noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-    osc1.connect(filter);
-    osc2.connect(osc2Gain);
-    osc2Gain.connect(filter);
-    filter.connect(noteGain);
+    osc.connect(noteGain);
+    noteGain.connect(masterFilter);
 
-    noteGain.connect(masterGain);
-    if (delayNode) noteGain.connect(delayNode);
-
-    osc1.start(now);
-    osc2.start(now);
-    osc1.stop(now + duration + 0.15);
-    osc2.stop(now + duration + 0.15);
+    osc.start(now);
+    osc.stop(now + duration + 0.06);
   }
 
-  function playChord(notes, spread = 0.095, gain = 0.12, duration = 3.0) {
+  function playChord(notes, spread = 0.095, gain = 0.12, duration = 2.5) {
     notes.forEach((freq, i) => {
-      playNote(freq, i * spread, gain * (1 - i * 0.06), duration);
+      playNote(freq, i * spread, gain * (1 - i * 0.06), duration, i === 0 ? 'triangle' : 'sine');
     });
   }
 
-  // --- Celestial Canvas (Stars, Moon & Sun Halo, Meteors, Golden Dust, Hearts) ---
+  // --- Lightweight Celestial Canvas (DPR=1, 30fps, no shadowBlur) ---
   const canvas = document.getElementById('sky');
   const ctx = canvas.getContext('2d');
   const moonBuffer = document.createElement('canvas');
   const moonCtx = moonBuffer.getContext('2d');
 
+  const MAIN_FRAME_MS = 1000 / 30;
   let W = 0;
   let H = 0;
-  let DPR = 1;
+  let mainRafId = 0;
+  let lastMainFrame = 0;
+
+  let cachedBg = null;
+  let lastBgKey = -1;
+  let lastMoonShift = -999;
 
   const stars = [];
   const motes = [];
@@ -975,107 +959,111 @@
   let lastMeteorTime = performance.now();
 
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth;
     H = window.innerHeight;
-    canvas.width = Math.floor(W * DPR);
-    canvas.height = Math.floor(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    canvas.width = W;
+    canvas.height = H;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-    const mbSize = 180;
+    const mbSize = 140;
     moonBuffer.width = mbSize;
     moonBuffer.height = mbSize;
+    lastMoonShift = -999;
+    lastBgKey = -1;
 
     initSkyField();
   }
 
   function initSkyField() {
     stars.length = 0;
-    const count = Math.min(130, Math.max(75, Math.floor((W * H) / 4800)));
+    const count = Math.min(55, Math.max(32, Math.floor((W * H) / 11000)));
     for (let i = 0; i < count; i++) {
       const warm = Math.random() < 0.34;
       stars.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: Math.random() * 1.45 + 0.35,
+        r: Math.random() * 1.4 + 0.4,
         baseAlpha: Math.random() * 0.55 + 0.2,
         phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.014 + 0.004,
+        speed: Math.random() * 0.028 + 0.008,
         color: warm ? '248, 224, 176' : '242, 238, 230'
       });
     }
 
     motes.length = 0;
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 8; i++) {
       motes.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: Math.random() * 1.7 + 0.6,
-        vy: -(Math.random() * 0.18 + 0.06),
-        vx: (Math.random() - 0.5) * 0.1,
+        r: Math.random() * 1.6 + 0.6,
+        vy: -(Math.random() * 0.32 + 0.12),
+        vx: (Math.random() - 0.5) * 0.18,
         phase: Math.random() * Math.PI * 2,
-        alpha: Math.random() * 0.25 + 0.08
+        alpha: Math.random() * 0.24 + 0.08
       });
     }
   }
 
   function spawnMeteor() {
+    if (meteors.length >= 2) return;
     const startX = W * (0.15 + Math.random() * 0.72);
     const startY = H * (0.04 + Math.random() * 0.26);
     const angle = Math.PI * (0.18 + Math.random() * 0.14);
-    const speed = 7 + Math.random() * 4.5;
+    const speed = 12 + Math.random() * 7;
     meteors.push({
       x: startX,
       y: startY,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      len: 70 + Math.random() * 55,
+      len: 65 + Math.random() * 45,
       life: 0,
-      maxLife: 48 + Math.random() * 20
+      maxLife: 26 + Math.random() * 10
     });
   }
 
   function spawnTapBurst(x, y, intensity = 1) {
-    ripples.push({
-      x,
-      y,
-      r: 4,
-      maxR: 54 + 26 * intensity,
-      alpha: 0.42
-    });
+    if (ripples.length < 4) {
+      ripples.push({
+        x,
+        y,
+        r: 4,
+        maxR: 50 + 22 * intensity,
+        alpha: 0.42
+      });
+    }
 
-    const sparkleCount = Math.round(12 * intensity);
-    for (let i = 0; i < sparkleCount; i++) {
+    const sparkleCount = Math.round(6 * intensity);
+    for (let i = 0; i < sparkleCount && particles.length < 45; i++) {
       const ang = Math.random() * Math.PI * 2;
-      const spd = (0.55 + Math.random() * 2.1) * Math.sqrt(intensity);
+      const spd = (1.0 + Math.random() * 3.4) * Math.sqrt(intensity);
       particles.push({
         kind: 'star',
         x,
         y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.35,
-        size: 1.4 + Math.random() * 2.6,
+        vy: Math.sin(ang) * spd - 0.5,
+        size: 1.5 + Math.random() * 2.4,
         alpha: 0.9,
-        decay: 0.011 + Math.random() * 0.011,
+        decay: 0.024 + Math.random() * 0.02,
         spin: Math.random() * Math.PI,
-        vSpin: (Math.random() - 0.5) * 0.05,
+        vSpin: (Math.random() - 0.5) * 0.1,
         color: Math.random() < 0.65 ? '248, 226, 174' : '244, 237, 224'
       });
     }
 
-    const heartCount = Math.round(3 * intensity);
-    for (let i = 0; i < heartCount; i++) {
+    const heartCount = Math.round(2 * intensity);
+    for (let i = 0; i < heartCount && particles.length < 45; i++) {
       particles.push({
         kind: 'heart',
-        x: x + (Math.random() - 0.5) * 28 * intensity,
-        y: y + (Math.random() - 0.5) * 14,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: -(0.65 + Math.random() * 0.95),
-        size: 4.5 + Math.random() * 4.5,
+        x: x + (Math.random() - 0.5) * 24 * intensity,
+        y: y + (Math.random() - 0.5) * 12,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -(1.2 + Math.random() * 1.6),
+        size: 4.5 + Math.random() * 4.0,
         alpha: 0.85,
-        decay: 0.007 + Math.random() * 0.005,
+        decay: 0.015 + Math.random() * 0.01,
         swayPhase: Math.random() * Math.PI * 2,
-        swayAmp: 0.3 + Math.random() * 0.45,
+        swayAmp: 0.5 + Math.random() * 0.7,
         color: Math.random() < 0.6 ? '234, 195, 126' : '236, 182, 160'
       });
     }
@@ -1083,24 +1071,23 @@
 
   function spawnCelebration() {
     const cx = W / 2;
-    const cy = H * 0.58;
-    spawnTapBurst(cx, cy, 2.4);
-    spawnTapBurst(cx, getMoonPos().y, 1.8);
+    const cy = H * 0.56;
+    spawnTapBurst(cx, cy, 1.5);
+    spawnTapBurst(cx, getMoonPos().y, 1.2);
     spawnMeteor();
-    setTimeout(spawnMeteor, 650);
 
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 10 && particles.length < 45; i++) {
       particles.push({
         kind: 'heart',
-        x: W * (0.12 + Math.random() * 0.76),
-        y: H * (0.68 + Math.random() * 0.28),
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: -(0.8 + Math.random() * 1.15),
-        size: 5 + Math.random() * 5.5,
+        x: W * (0.14 + Math.random() * 0.72),
+        y: H * (0.68 + Math.random() * 0.26),
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: -(1.4 + Math.random() * 1.8),
+        size: 5 + Math.random() * 5,
         alpha: 0.88,
-        decay: 0.0045 + Math.random() * 0.004,
+        decay: 0.01 + Math.random() * 0.008,
         swayPhase: Math.random() * Math.PI * 2,
-        swayAmp: 0.4 + Math.random() * 0.6,
+        swayAmp: 0.6 + Math.random() * 0.8,
         color: Math.random() < 0.55 ? '242, 206, 138' : '238, 180, 158'
       });
     }
@@ -1110,7 +1097,7 @@
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(rot);
-    ctx.fillStyle = `rgba(${color}, ${alpha})`;
+    ctx.fillStyle = `rgba(${color}, ${alpha.toFixed(2)})`;
     ctx.beginPath();
     const inner = r * 0.26;
     for (let i = 0; i < 8; i++) {
@@ -1129,7 +1116,7 @@
   function drawTinyHeart(cx, cy, size, color, alpha) {
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.fillStyle = `rgba(${color}, ${alpha})`;
+    ctx.fillStyle = `rgba(${color}, ${alpha.toFixed(2)})`;
     ctx.beginPath();
     const s = size * 0.55;
     ctx.moveTo(0, s * 0.72);
@@ -1141,8 +1128,8 @@
   }
 
   function getMoonPos() {
-    const r = Math.min(30, Math.max(20, Math.min(W, H) * 0.044));
-    const y = Math.min(118, Math.max(76, H * 0.145));
+    const r = Math.min(28, Math.max(19, Math.min(W, H) * 0.042));
+    const y = Math.min(112, Math.max(72, H * 0.135));
     return { x: W / 2, y, r };
   }
 
@@ -1151,8 +1138,8 @@
     const breathe = Math.sin(now * 0.0014) * 0.06;
 
     // Warm solar glow embracing the moon ("oy quyoshni sevganidek")
-    const sunSpread = r * (2.6 + progressCurrent * 2.4 + celebrationCurrent * 2.6);
-    const sunAlpha = 0.09 + progressCurrent * 0.16 + celebrationCurrent * 0.2 + breathe * 0.08;
+    const sunSpread = r * (2.6 + progressCurrent * 2.3 + celebrationCurrent * 2.4);
+    const sunAlpha = 0.1 + progressCurrent * 0.16 + celebrationCurrent * 0.2 + breathe * 0.06;
     const sunGrad = ctx.createRadialGradient(
       x + r * (0.28 - celebrationCurrent * 0.28),
       y - r * 0.08,
@@ -1161,8 +1148,8 @@
       y,
       sunSpread
     );
-    sunGrad.addColorStop(0, `rgba(252, 224, 158, ${sunAlpha})`);
-    sunGrad.addColorStop(0.45, `rgba(224, 174, 88, ${sunAlpha * 0.45})`);
+    sunGrad.addColorStop(0, `rgba(252, 224, 158, ${sunAlpha.toFixed(3)})`);
+    sunGrad.addColorStop(0.45, `rgba(224, 174, 88, ${(sunAlpha * 0.45).toFixed(3)})`);
     sunGrad.addColorStop(1, 'rgba(224, 174, 88, 0)');
 
     ctx.fillStyle = sunGrad;
@@ -1170,70 +1157,83 @@
     ctx.arc(x, y, sunSpread, 0, Math.PI * 2);
     ctx.fill();
 
-    // Golden solar corona ring peeking behind moon on later beats & finale
+    // Golden solar corona ring (no shadowBlur)
     const coronaStrength = Math.max(0, (progressCurrent - 0.55) / 0.45) * 0.55 + celebrationCurrent * 0.45;
     if (coronaStrength > 0.01) {
-      ctx.save();
-      ctx.strokeStyle = `rgba(248, 222, 162, ${coronaStrength * 0.75})`;
-      ctx.lineWidth = 1.2 + celebrationCurrent * 1.1;
-      ctx.shadowColor = 'rgba(244, 200, 114, 0.8)';
-      ctx.shadowBlur = 16 + celebrationCurrent * 14;
+      const cxRing = x + r * 0.14 * (1 - celebrationCurrent);
+      const rRing = r * (1.06 + celebrationCurrent * 0.07);
+      ctx.strokeStyle = `rgba(244, 200, 114, ${(coronaStrength * 0.22).toFixed(3)})`;
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.arc(x + r * 0.14 * (1 - celebrationCurrent), y, r * (1.06 + celebrationCurrent * 0.07), 0, Math.PI * 2);
+      ctx.arc(cxRing, y, rRing, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.restore();
+
+      ctx.strokeStyle = `rgba(248, 222, 162, ${(coronaStrength * 0.72).toFixed(3)})`;
+      ctx.lineWidth = 1.2 + celebrationCurrent * 0.9;
+      ctx.beginPath();
+      ctx.arc(cxRing, y, rRing, 0, Math.PI * 2);
+      ctx.stroke();
     }
 
-    // Crisp waxing crescent moon via offscreen buffer
+    // Crisp waxing crescent moon via cached offscreen buffer
     const size = moonBuffer.width;
     const half = size / 2;
-    moonCtx.clearRect(0, 0, size, size);
-
-    const discGrad = moonCtx.createLinearGradient(half - r, half - r, half + r, half + r);
-    discGrad.addColorStop(0, '#fff9eb');
-    discGrad.addColorStop(0.55, '#f0d8a5');
-    discGrad.addColorStop(1, '#c89b4f');
-
-    moonCtx.globalCompositeOperation = 'source-over';
-    moonCtx.fillStyle = discGrad;
-    moonCtx.beginPath();
-    moonCtx.arc(half, half, r, 0, Math.PI * 2);
-    moonCtx.fill();
-
-    // Shadow offset waxes smoothly as Sevinch reads through the story
     const shadowShift = r * (0.46 + progressCurrent * 0.92 + celebrationCurrent * 0.75);
-    if (shadowShift < r * 1.98) {
-      moonCtx.globalCompositeOperation = 'destination-out';
+
+    if (Math.abs(shadowShift - lastMoonShift) > 0.35) {
+      lastMoonShift = shadowShift;
+      moonCtx.clearRect(0, 0, size, size);
+
+      const discGrad = moonCtx.createLinearGradient(half - r, half - r, half + r, half + r);
+      discGrad.addColorStop(0, '#fff9eb');
+      discGrad.addColorStop(0.55, '#f0d8a5');
+      discGrad.addColorStop(1, '#c89b4f');
+
+      moonCtx.globalCompositeOperation = 'source-over';
+      moonCtx.fillStyle = discGrad;
       moonCtx.beginPath();
-      moonCtx.arc(half - shadowShift, half - r * 0.14, r * 0.96, 0, Math.PI * 2);
+      moonCtx.arc(half, half, r, 0, Math.PI * 2);
       moonCtx.fill();
+
+      if (shadowShift < r * 1.98) {
+        moonCtx.globalCompositeOperation = 'destination-out';
+        moonCtx.beginPath();
+        moonCtx.arc(half - shadowShift, half - r * 0.14, r * 0.96, 0, Math.PI * 2);
+        moonCtx.fill();
+      }
     }
 
-    ctx.save();
-    ctx.shadowColor = 'rgba(244, 212, 146, 0.35)';
-    ctx.shadowBlur = 18;
     ctx.drawImage(moonBuffer, x - half, y - half);
-    ctx.restore();
   }
 
   function render(now) {
-    if (overlayOpen) {
-      requestAnimationFrame(render);
+    if (overlayOpen || document.hidden) {
+      mainRafId = 0;
       return;
     }
 
-    progressCurrent += (progressTarget - progressCurrent) * 0.035;
-    celebrationCurrent += (celebrationTarget - celebrationCurrent) * 0.03;
+    mainRafId = requestAnimationFrame(render);
 
-    // Deep midnight sky with gentle warming toward gold-indigo at finale
-    const bg = ctx.createRadialGradient(W * 0.5, H * 0.18, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.9);
-    const warmR = Math.round(13 + progressCurrent * 9 + celebrationCurrent * 8);
-    const warmG = Math.round(15 + progressCurrent * 7 + celebrationCurrent * 6);
-    const warmB = Math.round(28 + progressCurrent * 6);
-    bg.addColorStop(0, `rgb(${warmR}, ${warmG}, ${warmB})`);
-    bg.addColorStop(0.55, '#070911');
-    bg.addColorStop(1, '#040509');
-    ctx.fillStyle = bg;
+    if (now - lastMainFrame < MAIN_FRAME_MS) return;
+    lastMainFrame = now;
+
+    progressCurrent += (progressTarget - progressCurrent) * 0.07;
+    celebrationCurrent += (celebrationTarget - celebrationCurrent) * 0.06;
+
+    // Cached deep midnight sky gradient
+    const bgKey = Math.round((progressCurrent + celebrationCurrent) * 20);
+    if (!cachedBg || bgKey !== lastBgKey) {
+      lastBgKey = bgKey;
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.18, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.9);
+      const warmR = Math.round(13 + progressCurrent * 9 + celebrationCurrent * 8);
+      const warmG = Math.round(15 + progressCurrent * 7 + celebrationCurrent * 6);
+      const warmB = Math.round(28 + progressCurrent * 6);
+      bg.addColorStop(0, `rgb(${warmR}, ${warmG}, ${warmB})`);
+      bg.addColorStop(0.55, '#070911');
+      bg.addColorStop(1, '#040509');
+      cachedBg = bg;
+    }
+    ctx.fillStyle = cachedBg;
     ctx.fillRect(0, 0, W, H);
 
     // Twinkling stars
@@ -1241,16 +1241,16 @@
       const s = stars[i];
       s.phase += s.speed;
       const a = s.baseAlpha * (0.55 + 0.45 * Math.sin(s.phase));
-      ctx.fillStyle = `rgba(${s.color}, ${a.toFixed(3)})`;
+      ctx.fillStyle = `rgba(${s.color}, ${a.toFixed(2)})`;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Occasional quiet shooting star
-    if (now - lastMeteorTime > 7800) {
-      lastMeteorTime = now + Math.random() * 4000;
-      if (Math.random() < 0.65) spawnMeteor();
+    if (now - lastMeteorTime > 8500) {
+      lastMeteorTime = now + Math.random() * 4500;
+      if (Math.random() < 0.6) spawnMeteor();
     }
 
     for (let i = meteors.length - 1; i >= 0; i--) {
@@ -1265,8 +1265,8 @@
       const ty = m.y - (m.vy / mag) * m.len;
 
       const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
-      grad.addColorStop(0, `rgba(255, 246, 224, ${alpha})`);
-      grad.addColorStop(0.35, `rgba(228, 190, 116, ${alpha * 0.5})`);
+      grad.addColorStop(0, `rgba(255, 246, 224, ${alpha.toFixed(2)})`);
+      grad.addColorStop(0.35, `rgba(228, 190, 116, ${(alpha * 0.5).toFixed(2)})`);
       grad.addColorStop(1, 'rgba(228, 190, 116, 0)');
 
       ctx.strokeStyle = grad;
@@ -1285,15 +1285,15 @@
     // Floating warm gold dust motes
     for (let i = 0; i < motes.length; i++) {
       const d = motes[i];
-      d.phase += 0.015;
+      d.phase += 0.03;
       d.y += d.vy;
-      d.x += d.vx + Math.sin(d.phase) * 0.14;
+      d.x += d.vx + Math.sin(d.phase) * 0.24;
       if (d.y < -12) {
         d.y = H + 12;
         d.x = Math.random() * W;
       }
       const a = d.alpha * (0.6 + 0.4 * Math.sin(d.phase));
-      ctx.fillStyle = `rgba(236, 198, 128, ${a.toFixed(3)})`;
+      ctx.fillStyle = `rgba(236, 198, 128, ${a.toFixed(2)})`;
       ctx.beginPath();
       ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
       ctx.fill();
@@ -1302,14 +1302,14 @@
     // Tap ripples
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
-      rp.r += (rp.maxR - rp.r) * 0.075 + 0.35;
-      rp.alpha *= 0.945;
-      ctx.strokeStyle = `rgba(232, 196, 126, ${rp.alpha.toFixed(3)})`;
+      rp.r += (rp.maxR - rp.r) * 0.14 + 0.6;
+      rp.alpha *= 0.89;
+      ctx.strokeStyle = `rgba(232, 196, 126, ${rp.alpha.toFixed(2)})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
       ctx.stroke();
-      if (rp.alpha < 0.01) ripples.splice(i, 1);
+      if (rp.alpha < 0.015) ripples.splice(i, 1);
     }
 
     // Sparkles & floating tiny hearts
@@ -1318,26 +1318,37 @@
       if (p.kind === 'star') {
         p.x += p.vx;
         p.y += p.vy;
-        p.vx *= 0.975;
-        p.vy = p.vy * 0.975 - 0.012;
+        p.vx *= 0.95;
+        p.vy = p.vy * 0.95 - 0.02;
         p.spin += p.vSpin;
         p.alpha -= p.decay;
-        if (p.alpha > 0.01) {
+        if (p.alpha > 0.02) {
           drawFourPointStar(p.x, p.y, p.size, p.spin, p.color, p.alpha);
         }
       } else {
-        p.swayPhase += 0.045;
+        p.swayPhase += 0.085;
         p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
         p.y += p.vy;
         p.alpha -= p.decay;
-        if (p.alpha > 0.01) {
+        if (p.alpha > 0.02) {
           drawTinyHeart(p.x, p.y, p.size, p.color, p.alpha);
         }
       }
-      if (p.alpha <= 0.01) particles.splice(i, 1);
+      if (p.alpha <= 0.02) particles.splice(i, 1);
     }
+  }
 
-    requestAnimationFrame(render);
+  function startMainLoop() {
+    if (mainRafId || overlayOpen || document.hidden) return;
+    lastMainFrame = 0;
+    mainRafId = requestAnimationFrame(render);
+  }
+
+  function stopMainLoop() {
+    if (mainRafId) {
+      cancelAnimationFrame(mainRafId);
+      mainRafId = 0;
+    }
   }
 
   // --- Beat Rendering & Transitions ---
@@ -1356,9 +1367,22 @@
         <p class="sub">${beat.sub}</p>
       `;
     } else if (beat.type === 'finale') {
+      el.classList.add('beat--finale');
       el.innerHTML = `
         <div class="eyebrow">${beat.eyebrow}</div>
         <div class="final-date">${beat.date}</div>
+        <div class="finale-heart" aria-hidden="true">
+          <svg viewBox="0 0 32 29.6" focusable="false">
+            <defs>
+              <linearGradient id="fhGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff6b8b"/>
+                <stop offset="55%" stop-color="#ff244c"/>
+                <stop offset="100%" stop-color="#b80f36"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#fhGrad)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+          </svg>
+        </div>
         <div class="divider"></div>
         <p class="final-note">${beat.note}</p>
         <div class="action-area" id="actionArea"></div>
@@ -1572,838 +1596,178 @@
     }
   });
 
-  // --- Fullscreen "40 tilda sevaman" Overlay forming "Sevinch" ---
-  const LOVE_PHRASES = [
-    'Men seni sevaman',
-    'I love you',
-    'Я тебя люблю',
-    'Seni seviyorum',
-    "Je t'aime",
-    'Te quiero',
-    'Ti amo',
-    'Ich liebe dich',
-    'Eu te amo',
-    'أحبك',
-    '사랑해',
-    '愛してる',
-    '我爱你',
-    'Мен сені сүйемін',
-    'Мен сени сүйөм',
-    'Səni sevirəm',
-    'Men seni söýýärin',
-    'Ман туро дӯст медорам',
-    'دوستت دارم',
-    'मैं तुमसे प्यार करता हूँ',
-    "Σ' αγαπώ",
-    'Kocham cię',
-    'Я тебе кохаю',
-    'Miluji tě',
-    'Ik hou van jou',
-    'Jag älskar dig',
-    'Jeg elsker deg',
-    'Jeg elsker dig',
-    'Minä rakastan sinua',
-    'Szeretlek',
-    'Te iubesc',
-    'Volim te',
-    'Обичам те',
-    'მიყვარხარ',
-    'Aku cinta kamu',
-    'Anh yêu em',
-    'ฉันรักคุณ',
-    'Saya cinta kamu',
-    'Mahal kita',
-    'Nakupenda'
+  // --- Lightweight Crimson "Oxirgisi" Overlay (150 words, DPR=1, 30fps, center pulsing heart) ---
+  const SEV_PHRASES = [
+    'Men seni sevaman', 'I love you', '사랑해', 'Seni seviyorum', 'أحبك',
+    "Je t'aime", 'Te amo', 'Ich liebe dich', 'Ti amo', 'Eu te amo',
+    '愛してる', '我爱你', 'دوستت دارم', 'Volim te', 'Te iubesc',
+    'Szeretlek', 'Milujem ťa', 'Kocham cię', 'Ik hou van je', 'Jeg elsker dig',
+    'Jag älskar dig', 'Rakastan sinua', "Σ' αγαπώ", 'אני אוהב אותך', 'Anh yêu em',
+    'Aku cinta kamu', 'Mahal kita', 'ฉันรักคุณ', 'Nakupenda', 'Minä rakastan sinua',
+    'Es tevi mīlu', 'Aš tave myliu', 'Я тебя люблю', 'Мен сені сүйемін',
+    'Obicham te', 'Miluji tě', 'Ma armastan sind'
+  ];
+  const SEV_COLORS = ['#ff5c7a', '#ff8fa3', '#ffd9e2', '#e0225f', '#ffb3c2', '#fff0f3'];
+  const SEV_CHORDS = [
+    [220.00, 261.63, 329.63, 440.00],
+    [174.61, 220.00, 261.63, 349.23],
+    [130.81, 196.00, 261.63, 392.00],
+    [196.00, 246.94, 293.66, 392.00]
   ];
 
-  const OVERLAY_SCALE = [
-    293.66, 329.63, 369.99, 440.00, 493.88, 554.37,
-    587.33, 659.25, 739.99, 880.00, 987.77, 1174.66
-  ];
+  const sevOverlay = document.getElementById('sevOverlay');
+  const sevCv = document.getElementById('sevCv');
+  const sevCtx = sevCv.getContext('2d');
+  const sevX = document.getElementById('sevX');
 
-  const WORD_PALETTE = [
-    '255, 246, 224',
-    '246, 224, 174',
-    '232, 196, 126',
-    '244, 237, 224',
-    '242, 212, 190'
-  ];
+  const SEV_FRAME_MS = 1000 / 30;
+  let sevW = 0;
+  let sevH = 0;
+  let sevWords = [];
+  let sevRafId = 0;
+  let lastSevFrame = 0;
+  let sevBoostUntil = 0;
+  let sevMusicTimer = null;
+  let sevBar = 0;
 
-  const loveOverlay = document.getElementById('loveOverlay');
-  const loveCanvas = document.getElementById('loveCanvas');
-  const loveCtx = loveCanvas.getContext('2d');
-  const loveCloseBtn = document.getElementById('loveCloseBtn');
-
-  const maskCanvas = document.createElement('canvas');
-  const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
-  const glowCanvas = document.createElement('canvas');
-  const glowCtx = glowCanvas.getContext('2d');
-
-  let loveW = 0;
-  let loveH = 0;
-  let loveDPR = 1;
-  let loveRafId = 0;
-  let loveOpenTime = 0;
-
-  const loveStars = [];
-  const loveWords = [];
-  const loveDots = [];
-  const loveBursts = [];
-  const loveRipples = [];
-
-  function shuffleArray(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = a[i];
-      a[i] = a[j];
-      a[j] = tmp;
-    }
-    return a;
-  }
-
-  function initLoveStars() {
-    loveStars.length = 0;
-    const count = Math.min(220, Math.max(105, Math.floor((loveW * loveH) / 4200)));
-    for (let i = 0; i < count; i++) {
-      const warm = Math.random() < 0.36;
-      loveStars.push({
-        x: Math.random() * loveW,
-        y: Math.random() * loveH,
-        r: Math.random() * 1.45 + 0.3,
-        baseAlpha: Math.random() * 0.62 + 0.16,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.016 + 0.004,
-        color: warm ? '248, 224, 176' : '236, 238, 248'
+  function buildSevWords() {
+    sevW = sevCv.width = window.innerWidth;
+    sevH = sevCv.height = window.innerHeight;
+    sevCtx.setTransform(1, 0, 0, 1, 0, 0);
+    sevWords = [];
+    const wordCount = 150;
+    for (let i = 0; i < wordCount; i++) {
+      const isName = i % 6 === 0;
+      const size = Math.round(isName ? 20 + Math.random() * 18 : 15 + Math.random() * 23);
+      sevWords.push({
+        x: Math.random() * sevW,
+        y: Math.random() * sevH,
+        t: isName ? 'Sevinch' : SEV_PHRASES[Math.floor(Math.random() * SEV_PHRASES.length)],
+        font: 'italic ' + size + 'px Georgia,serif',
+        c: isName ? '#fff0f3' : SEV_COLORS[Math.floor(Math.random() * SEV_COLORS.length)],
+        a: 0.36 + Math.random() * 0.62,
+        v: 0.28 + Math.random() * 0.7,
+        ph: Math.random() * 6.28
       });
     }
   }
 
-  function buildSevinchFormation(repositionOnly) {
-    const w = loveW;
-    const h = loveH;
-    const name = 'Sevinch';
-    const isNarrow = w < 560;
-    const isMedium = w >= 560 && w < 960;
-
-    maskCanvas.width = w;
-    maskCanvas.height = h;
-    maskCtx.clearRect(0, 0, w, h);
-
-    const safeTop = isNarrow ? 74 : 84;
-    const safeBottom = isNarrow ? 94 : 104;
-    const availW = w * (isNarrow ? 0.91 : 0.86);
-    const availH = Math.max(120, (h - safeTop - safeBottom) * (isNarrow ? 0.62 : 0.72));
-
-    const testSize = 200;
-    const trackingRatio = isNarrow ? 0.072 : 0.092;
-    const maskFontFamily = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
-    maskCtx.font = `800 ${testSize}px ${maskFontFamily}`;
-
-    const chars = name.split('');
-    const testWidths = chars.map((ch) => maskCtx.measureText(ch).width);
-    const rawTotalW = testWidths.reduce((s, cw) => s + cw, 0) + (chars.length - 1) * testSize * trackingRatio;
-
-    const fontSize = Math.min(testSize * (availW / rawTotalW), availH * 0.92);
-    const stretchY = isNarrow
-      ? Math.min(1.42, Math.max(1.18, availH / (fontSize * 0.85)))
-      : 1.08;
-    const clampedStretchY = Math.min(stretchY, Math.max(1.0, availH / (fontSize * 0.84)));
-
-    maskCtx.font = `800 ${fontSize}px ${maskFontFamily}`;
-    const charWidths = chars.map((ch) => maskCtx.measureText(ch).width);
-    const trackPx = fontSize * trackingRatio;
-    const totalW = charWidths.reduce((s, cw) => s + cw, 0) + (chars.length - 1) * trackPx;
-
-    const cx = w * 0.5;
-    const cy = safeTop + (h - safeTop - safeBottom) * 0.49;
-
-    const letterBounds = [];
-    let cursorX = cx - totalW / 2;
-
-    maskCtx.save();
-    maskCtx.translate(0, cy);
-    maskCtx.scale(1, clampedStretchY);
-    maskCtx.textBaseline = 'middle';
-    maskCtx.textAlign = 'left';
-    maskCtx.fillStyle = '#ffffff';
-
-    for (let i = 0; i < chars.length; i++) {
-      const cw = charWidths[i];
-      letterBounds.push({ left: cursorX, right: cursorX + cw, index: i });
-      maskCtx.fillText(chars[i], cursorX, 0);
-      cursorX += cw + trackPx;
+  function renderSevOverlay(now) {
+    if (!overlayOpen || document.hidden) {
+      sevRafId = 0;
+      return;
     }
-    maskCtx.restore();
+    sevRafId = requestAnimationFrame(renderSevOverlay);
 
-    // Cross-browser soft golden halo silhouette via shadow-only off-axis cast
-    glowCanvas.width = w;
-    glowCanvas.height = h;
-    glowCtx.clearRect(0, 0, w, h);
-    glowCtx.save();
-    const offAxis = w + 400;
-    glowCtx.shadowColor = isNarrow ? 'rgba(232, 192, 118, 0.22)' : 'rgba(232, 192, 118, 0.18)';
-    glowCtx.shadowBlur = isNarrow ? 18 : 28;
-    glowCtx.shadowOffsetX = offAxis;
-    glowCtx.shadowOffsetY = 0;
-    glowCtx.drawImage(maskCanvas, -offAxis, 0);
-    glowCtx.restore();
+    if (now - lastSevFrame < SEV_FRAME_MS) return;
+    lastSevFrame = now;
 
-    const imgData = maskCtx.getImageData(0, 0, w, h).data;
+    const speedMul = now < sevBoostUntil ? 3.2 : 1;
+    sevCtx.clearRect(0, 0, sevW, sevH);
+    sevCtx.textAlign = 'center';
 
-    // Bounding box of actual drawn pixels
-    let minX = w, maxX = 0, minY = h, maxY = 0;
-    for (let y = safeTop; y < h - safeBottom; y += 2) {
-      for (let x = 0; x < w; x += 2) {
-        if (imgData[(y * w + x) * 4 + 3] > 128) {
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
-        }
+    for (let i = 0; i < sevWords.length; i++) {
+      const w = sevWords[i];
+      w.y -= w.v * speedMul;
+      if (w.y < -36) {
+        w.y = sevH + 36;
+        w.x = Math.random() * sevW;
       }
+      const x = w.x + Math.sin(now * 0.00062 + w.ph) * 8;
+      sevCtx.globalAlpha = w.a * (0.76 + 0.24 * Math.sin(now * 0.0011 + w.ph));
+      sevCtx.font = w.font;
+      sevCtx.fillStyle = w.c;
+      sevCtx.fillText(w.t, x, w.y);
     }
-
-    if (maxX <= minX || maxY <= minY) return;
-
-    // Determine readable, crisp phrase font size for current screen
-    const wordFontSize = isNarrow
-      ? Math.max(7.2, Math.min(8.6, 5.1 + w * 0.0068))
-      : isMedium
-        ? Math.max(8.8, Math.min(10.5, 5.6 + w * 0.0052))
-        : Math.max(10.2, Math.min(11.8, 6.2 + w * 0.0038));
-
-    const wordFontFamily = "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
-    loveCtx.save();
-    loveCtx.font = `500 ${wordFontSize}px ${wordFontFamily}`;
-    const phraseMeta = LOVE_PHRASES.map((text, idx) => ({
-      text,
-      idx,
-      isUzbek: idx === 0,
-      width: loveCtx.measureText(text).width
-    }));
-    loveCtx.restore();
-
-    // Helper: identify which letter a given x belongs to
-    function getLetterIndex(px) {
-      let best = 0;
-      let bestDist = Infinity;
-      for (let i = 0; i < letterBounds.length; i++) {
-        const b = letterBounds[i];
-        if (px >= b.left && px <= b.right) return i;
-        const d = px < b.left ? b.left - px : px - b.right;
-        if (d < bestDist) {
-          bestDist = d;
-          best = i;
-        }
-      }
-      return best;
-    }
-
-    // Collect sparse horizontal stroke-centerline candidates per letter
-    const rowStep = Math.max(8.5, Math.round(wordFontSize * (isNarrow ? 1.24 : 1.42)));
-    const letterBuckets = chars.map(() => []);
-
-    for (let rowIdx = 0, y = minY + 3; y <= maxY - 3; rowIdx++, y += rowStep) {
-      const yi = Math.round(y);
-      let inRun = false;
-      let runStart = 0;
-
-      for (let x = minX; x <= maxX + 1; x++) {
-        const solid = x <= maxX && imgData[(yi * w + x) * 4 + 3] > 140;
-        if (solid && !inRun) {
-          inRun = true;
-          runStart = x;
-        } else if (!solid && inRun) {
-          inRun = false;
-          const runEnd = x - 1;
-          const runW = runEnd - runStart + 1;
-          if (runW >= 3) {
-            const splitThresh = isNarrow ? 34 : 58;
-            if (runW > splitThresh) {
-              const segs = Math.min(3, Math.floor(runW / (splitThresh * 0.72)));
-              for (let s = 0; s < segs; s++) {
-                const cxRun = runStart + ((s + 0.5) / segs) * runW;
-                letterBuckets[getLetterIndex(cxRun)].push({
-                  x: cxRun,
-                  y: yi,
-                  runW: runW / segs,
-                  rowIdx
-                });
-              }
-            } else {
-              const cxRun = (runStart + runEnd) * 0.5;
-              letterBuckets[getLetterIndex(cxRun)].push({
-                x: cxRun,
-                y: yi,
-                runW,
-                rowIdx
-              });
-            }
-          }
-        }
-      }
-    }
-
-    // Shuffle within each letter bucket and interleave round-robin across S-e-v-i-n-c-h
-    const shuffledBuckets = letterBuckets.map((b) => shuffleArray(b));
-    const candidates = [];
-    let maxBucketLen = 0;
-    for (let i = 0; i < shuffledBuckets.length; i++) {
-      if (shuffledBuckets[i].length > maxBucketLen) maxBucketLen = shuffledBuckets[i].length;
-    }
-    for (let k = 0; k < maxBucketLen; k++) {
-      const order = k % 2 === 0 ? [0, 3, 6, 1, 4, 2, 5] : [6, 2, 5, 0, 4, 1, 3];
-      for (let oi = 0; oi < order.length; oi++) {
-        const li = order[oi];
-        if (k < shuffledBuckets[li].length) {
-          candidates.push(shuffledBuckets[li][k]);
-        }
-      }
-    }
-
-    // Non-overlapping placement with exact bounding-box checks
-    const placedBoxes = [];
-    const padX = isNarrow ? 3.2 : 6.0;
-    const padY = isNarrow ? 2.2 : 3.6;
-    const boxH = wordFontSize * 1.12;
-    const marginX = 10;
-
-    function fits(cxPos, cyPos, bw, bh) {
-      const left = cxPos - bw * 0.5 - padX;
-      const right = cxPos + bw * 0.5 + padX;
-      const top = cyPos - bh * 0.5 - padY;
-      const bottom = cyPos + bh * 0.5 + padY;
-      if (left < marginX || right > w - marginX || top < safeTop - 4 || bottom > h - safeBottom + 4) {
-        return false;
-      }
-      for (let i = 0; i < placedBoxes.length; i++) {
-        const b = placedBoxes[i];
-        if (!(right <= b.left || left >= b.right || bottom <= b.top || top >= b.bottom)) {
-          return false;
-        }
-      }
-      return true;
-    }
-
-    function commitBox(cxPos, cyPos, bw, bh) {
-      placedBoxes.push({
-        left: cxPos - bw * 0.5 - padX,
-        right: cxPos + bw * 0.5 + padX,
-        top: cyPos - bh * 0.5 - padY,
-        bottom: cyPos + bh * 0.5 + padY
-      });
-    }
-
-    // Place all 40 languages first (Uzbek first, then shuffled 39), then fill sparsely for clean shape
-    const unplaced = [phraseMeta[0]].concat(shuffleArray(phraseMeta.slice(1)));
-    let refillPool = shuffleArray(phraseMeta);
-    let refillPtr = 0;
-    const targetMaxWords = isNarrow ? 66 : isMedium ? 96 : 128;
-    const placements = [];
-
-    for (let ci = 0; ci < candidates.length && placements.length < targetMaxWords; ci++) {
-      const pt = candidates[ci];
-      let chosen = null;
-      let chosenScale = 1;
-      const chosenX = pt.x;
-      const chosenY = pt.y + (Math.random() - 0.5) * 1.4;
-
-      if (unplaced.length > 0) {
-        const tryCount = Math.min(unplaced.length, 16);
-        for (let t = 0; t < tryCount; t++) {
-          const meta = unplaced[t];
-          const sc = meta.isUzbek ? 1.08 : (0.94 + Math.random() * 0.12);
-          const bw = meta.width * sc;
-          const bh = boxH * sc;
-          if (fits(chosenX, chosenY, bw, bh)) {
-            chosen = meta;
-            chosenScale = sc;
-            unplaced.splice(t, 1);
-            break;
-          }
-        }
-      } else {
-        for (let t = 0; t < 10; t++) {
-          if (refillPtr >= refillPool.length) {
-            refillPool = shuffleArray(phraseMeta);
-            refillPtr = 0;
-          }
-          const meta = refillPool[refillPtr++];
-          const sc = meta.isUzbek ? 1.06 : (0.92 + Math.random() * 0.14);
-          const bw = meta.width * sc;
-          const bh = boxH * sc;
-          if (fits(chosenX, chosenY, bw, bh)) {
-            chosen = meta;
-            chosenScale = sc;
-            break;
-          }
-        }
-      }
-
-      if (chosen) {
-        commitBox(chosenX, chosenY, chosen.width * chosenScale, boxH * chosenScale);
-        placements.push({
-          text: chosen.text,
-          isUzbek: chosen.isUzbek,
-          tx: chosenX,
-          ty: chosenY,
-          fontSize: wordFontSize * chosenScale,
-          normX: (chosenX - minX) / Math.max(1, maxX - minX)
-        });
-      }
-    }
-
-    // Fallback pass so every one of the 40 languages fits cleanly even on narrow mobile screens
-    if (unplaced.length > 0) {
-      const nudges = [0, -10, 10, -20, 20, -30, 30];
-      for (let u = unplaced.length - 1; u >= 0; u--) {
-        const meta = unplaced[u];
-        let placed = false;
-        const sc = 0.86;
-        const bw = meta.width * sc;
-        const bh = boxH * sc;
-        for (let ci = 0; ci < candidates.length && !placed; ci++) {
-          const pt = candidates[ci];
-          for (let ni = 0; ni < nudges.length && !placed; ni++) {
-            const nx = pt.x + nudges[ni];
-            const ny = pt.y;
-            if (fits(nx, ny, bw, bh)) {
-              commitBox(nx, ny, bw, bh);
-              placements.push({
-                text: meta.text,
-                isUzbek: meta.isUzbek,
-                tx: nx,
-                ty: ny,
-                fontSize: wordFontSize * sc,
-                normX: (nx - minX) / Math.max(1, maxX - minX)
-              });
-              unplaced.splice(u, 1);
-              placed = true;
-            }
-          }
-        }
-      }
-    }
-
-    // Delicate starlight anchor dots sparsely tracing the letter strokes
-    const dotStep = isNarrow ? 7 : 10;
-    const dotCandidates = [];
-    for (let y = minY; y <= maxY; y += dotStep) {
-      for (let x = minX; x <= maxX; x += dotStep) {
-        if (imgData[(y * w + x) * 4 + 3] > 160) {
-          dotCandidates.push({
-            tx: x + (Math.random() - 0.5) * 3.2,
-            ty: y + (Math.random() - 0.5) * 3.2,
-            normX: (x - minX) / Math.max(1, maxX - minX)
-          });
-        }
-      }
-    }
-
-    const sampledDots = shuffleArray(dotCandidates).slice(0, isNarrow ? 150 : 210);
-    const prevDots = loveDots.slice();
-    loveDots.length = 0;
-    for (let i = 0; i < sampledDots.length; i++) {
-      const d = sampledDots[i];
-      const existing = repositionOnly && prevDots[i];
-      const edgeAng = Math.random() * Math.PI * 2;
-      const edgeDist = Math.max(w, h) * (0.45 + Math.random() * 0.45);
-      loveDots.push({
-        x: existing ? existing.x : cx + Math.cos(edgeAng) * edgeDist,
-        y: existing ? existing.y : cy + Math.sin(edgeAng) * edgeDist,
-        vx: existing ? existing.vx : 0,
-        vy: existing ? existing.vy : 0,
-        tx: d.tx,
-        ty: d.ty,
-        r: Math.random() * 1.05 + 0.55,
-        phase: Math.random() * Math.PI * 2,
-        delay: repositionOnly ? 0 : d.normX * 700 + Math.random() * 550,
-        glow: 0,
-        color: Math.random() < 0.6 ? '248, 224, 172' : '244, 237, 224'
-      });
-    }
-
-    // Create or smoothly retarget the flying word particles
-    const prevWords = loveWords.slice();
-    loveWords.length = 0;
-    for (let i = 0; i < placements.length; i++) {
-      const p = placements[i];
-      const existing = repositionOnly && prevWords[i];
-      const angle = Math.random() * Math.PI * 2;
-      const radius = Math.max(w, h) * (0.55 + Math.random() * 0.55);
-      const startX = cx + Math.cos(angle) * radius;
-      const startY = cy + Math.sin(angle) * radius;
-
-      loveWords.push({
-        text: p.text,
-        isUzbek: p.isUzbek,
-        x: existing ? existing.x : startX,
-        y: existing ? existing.y : startY,
-        vx: existing ? existing.vx : (Math.random() - 0.5) * 1.8,
-        vy: existing ? existing.vy : (Math.random() - 0.5) * 1.8,
-        tx: p.tx,
-        ty: p.ty,
-        fontSize: p.fontSize,
-        color: p.isUzbek ? '255, 232, 174' : WORD_PALETTE[i % WORD_PALETTE.length],
-        baseAlpha: p.isUzbek ? 0.98 : (0.8 + Math.random() * 0.16),
-        alpha: existing ? existing.alpha : 0,
-        phase: Math.random() * Math.PI * 2,
-        floatSpeed: 0.0012 + Math.random() * 0.0009,
-        delay: repositionOnly ? 0 : p.normX * 850 + Math.random() * 750,
-        glow: 0,
-        scalePop: 0
-      });
-    }
+    sevCtx.globalAlpha = 1;
   }
 
-  function resizeLoveCanvas(repositionOnly) {
-    loveDPR = Math.min(window.devicePixelRatio || 1, 2);
-    loveW = window.innerWidth;
-    loveH = window.innerHeight;
-    loveCanvas.width = Math.floor(loveW * loveDPR);
-    loveCanvas.height = Math.floor(loveH * loveDPR);
-    loveCtx.setTransform(loveDPR, 0, 0, loveDPR, 0, 0);
-    initLoveStars();
-    buildSevinchFormation(repositionOnly);
+  function playSevBar() {
+    if (!overlayOpen || !soundEnabled || document.hidden) return;
+    const ch = SEV_CHORDS[sevBar % SEV_CHORDS.length];
+    playNote(ch[0] * 0.5, 0.04, 0.095, 3.0, 'triangle');
+    playNote(ch[1], 0.38, 0.055, 2.2, 'sine');
+    playNote(ch[2], 0.82, 0.055, 2.2, 'sine');
+    playNote(ch[3], 1.28, 0.05, 2.2, 'sine');
+    sevBar++;
   }
 
-  function triggerLoveBurst(x, y) {
+  function startOverlayMusic() {
+    stopOverlayMusic();
     initAudio();
-
-    // Soft WebAudio note mapped gently across horizontal position
-    const normX = Math.max(0, Math.min(0.999, x / Math.max(1, loveW)));
-    const baseIdx = Math.floor(normX * OVERLAY_SCALE.length);
-    const jitter = Math.random() < 0.35 ? (Math.random() < 0.5 ? -1 : 1) : 0;
-    const idx = Math.max(0, Math.min(OVERLAY_SCALE.length - 1, baseIdx + jitter));
-    const freq = OVERLAY_SCALE[idx];
-    playNote(freq, 0, 0.11, 2.7);
-    const harmIdx = Math.min(OVERLAY_SCALE.length - 1, idx + 2);
-    if (harmIdx !== idx) {
-      playNote(OVERLAY_SCALE[harmIdx], 0.11, 0.065, 2.3);
-    }
-
-    // Ripple ring
-    loveRipples.push({
-      x,
-      y,
-      r: 6,
-      maxR: Math.min(180, Math.max(95, loveW * 0.22)),
-      alpha: 0.46
-    });
-
-    // Golden starlight sparkles (no hearts)
-    const count = 18;
-    for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-      const spd = 1.0 + Math.random() * 3.1;
-      loveBursts.push({
-        x,
-        y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd,
-        size: 1.5 + Math.random() * 2.8,
-        alpha: 0.95,
-        decay: 0.015 + Math.random() * 0.012,
-        spin: Math.random() * Math.PI,
-        vSpin: (Math.random() - 0.5) * 0.07,
-        color: Math.random() < 0.65 ? '255, 232, 174' : '244, 237, 224'
-      });
-    }
-
-    // Enliven words & constellation dots with radial spring burst
-    const radius = Math.max(165, Math.min(310, Math.max(loveW, loveH) * 0.34));
-    for (let i = 0; i < loveWords.length; i++) {
-      const wItem = loveWords[i];
-      const dx = wItem.x - x;
-      const dy = wItem.y - y;
-      const dist = Math.hypot(dx, dy);
-      if (dist < radius) {
-        const force = Math.pow(1 - dist / radius, 1.35);
-        const angle = dist > 0.5 ? Math.atan2(dy, dx) : Math.random() * Math.PI * 2;
-        const push = (4.5 + Math.random() * 5.5) * force;
-        wItem.vx += Math.cos(angle) * push;
-        wItem.vy += Math.sin(angle) * push;
-        wItem.glow = Math.max(wItem.glow, 0.55 + force * 0.55);
-        wItem.scalePop = Math.max(wItem.scalePop, force * 0.24);
-      } else {
-        wItem.glow = Math.max(wItem.glow, 0.22);
-      }
-    }
-
-    for (let i = 0; i < loveDots.length; i++) {
-      const d = loveDots[i];
-      const dx = d.x - x;
-      const dy = d.y - y;
-      const dist = Math.hypot(dx, dy);
-      if (dist < radius) {
-        const force = Math.pow(1 - dist / radius, 1.3);
-        const angle = dist > 0.5 ? Math.atan2(dy, dx) : Math.random() * Math.PI * 2;
-        const push = (5.0 + Math.random() * 5.0) * force;
-        d.vx += Math.cos(angle) * push;
-        d.vy += Math.sin(angle) * push;
-        d.glow = Math.max(d.glow, 0.6 + force * 0.5);
-      }
-    }
+    sevBar = 0;
+    playSevBar();
+    sevMusicTimer = setInterval(playSevBar, 3600);
   }
 
-  function drawOverlayStar(cx, cy, r, rot, color, alpha) {
-    loveCtx.save();
-    loveCtx.translate(cx, cy);
-    loveCtx.rotate(rot);
-    loveCtx.fillStyle = `rgba(${color}, ${alpha})`;
-    loveCtx.beginPath();
-    const inner = r * 0.25;
-    for (let i = 0; i < 8; i++) {
-      const rad = i % 2 === 0 ? r : inner;
-      const a = (i * Math.PI) / 4;
-      const px = Math.cos(a) * rad;
-      const py = Math.sin(a) * rad;
-      if (i === 0) loveCtx.moveTo(px, py);
-      else loveCtx.lineTo(px, py);
+  function stopOverlayMusic() {
+    if (sevMusicTimer) {
+      clearInterval(sevMusicTimer);
+      sevMusicTimer = null;
     }
-    loveCtx.closePath();
-    loveCtx.fill();
-    loveCtx.restore();
-  }
-
-  function renderLoveOverlay(now) {
-    if (!overlayOpen) return;
-
-    const elapsed = now - loveOpenTime;
-
-    // Pure deep night black with faint cosmic depth
-    const bg = loveCtx.createRadialGradient(
-      loveW * 0.5, loveH * 0.48, 12,
-      loveW * 0.5, loveH * 0.5, Math.max(loveW, loveH) * 0.85
-    );
-    bg.addColorStop(0, '#090a12');
-    bg.addColorStop(0.55, '#030408');
-    bg.addColorStop(1, '#000000');
-    loveCtx.fillStyle = bg;
-    loveCtx.fillRect(0, 0, loveW, loveH);
-
-    // Twinkling background stars
-    for (let i = 0; i < loveStars.length; i++) {
-      const s = loveStars[i];
-      s.phase += s.speed;
-      const a = s.baseAlpha * (0.5 + 0.5 * Math.sin(s.phase));
-      loveCtx.fillStyle = `rgba(${s.color}, ${a.toFixed(3)})`;
-      loveCtx.beginPath();
-      loveCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      loveCtx.fill();
-    }
-
-    // Soft golden silhouette glow fades in gently as phrases assemble "Sevinch"
-    const haloReveal = Math.max(0, Math.min(1, (elapsed - 650) / 1800));
-    if (haloReveal > 0.01) {
-      loveCtx.save();
-      loveCtx.globalAlpha = haloReveal * (0.85 + 0.15 * Math.sin(now * 0.0016));
-      loveCtx.drawImage(glowCanvas, 0, 0, loveW, loveH);
-      loveCtx.restore();
-    }
-
-    // Delicate constellation stardust outlining "Sevinch"
-    for (let i = 0; i < loveDots.length; i++) {
-      const d = loveDots[i];
-      if (elapsed < d.delay) continue;
-      const floatX = Math.sin(now * 0.0011 + d.phase) * 1.1;
-      const floatY = Math.cos(now * 0.0009 + d.phase * 1.2) * 1.1;
-      d.vx = (d.vx + (d.tx + floatX - d.x) * 0.048) * 0.84;
-      d.vy = (d.vy + (d.ty + floatY - d.y) * 0.048) * 0.84;
-      d.x += d.vx;
-      d.y += d.vy;
-      d.glow *= 0.94;
-
-      const fade = Math.min(1, (elapsed - d.delay) / 900);
-      const twinkle = 0.55 + 0.45 * Math.sin(now * 0.0022 + d.phase);
-      const alpha = Math.min(1, fade * (0.28 * twinkle + d.glow * 0.72));
-      loveCtx.fillStyle = `rgba(${d.color}, ${alpha.toFixed(3)})`;
-      loveCtx.beginPath();
-      loveCtx.arc(d.x, d.y, d.r + d.glow * 1.1, 0, Math.PI * 2);
-      loveCtx.fill();
-    }
-
-    // Tap ripples
-    for (let i = loveRipples.length - 1; i >= 0; i--) {
-      const rp = loveRipples[i];
-      rp.r += (rp.maxR - rp.r) * 0.08 + 0.45;
-      rp.alpha *= 0.935;
-      loveCtx.strokeStyle = `rgba(244, 212, 148, ${rp.alpha.toFixed(3)})`;
-      loveCtx.lineWidth = 1;
-      loveCtx.beginPath();
-      loveCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-      loveCtx.stroke();
-      if (rp.alpha < 0.01) loveRipples.splice(i, 1);
-    }
-
-    // 40-language phrases flying in and breathing in "Sevinch" formation
-    loveCtx.textAlign = 'center';
-    loveCtx.textBaseline = 'middle';
-    const wordFontFamily = "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
-
-    for (let i = 0; i < loveWords.length; i++) {
-      const wItem = loveWords[i];
-      if (elapsed < wItem.delay) continue;
-
-      const floatX = Math.sin(now * wItem.floatSpeed + wItem.phase) * 1.4;
-      const floatY = Math.cos(now * wItem.floatSpeed * 0.85 + wItem.phase) * 1.2;
-
-      const dx = wItem.tx + floatX - wItem.x;
-      const dy = wItem.ty + floatY - wItem.y;
-      wItem.vx = (wItem.vx + dx * 0.042) * 0.83;
-      wItem.vy = (wItem.vy + dy * 0.042) * 0.83;
-      wItem.x += wItem.vx;
-      wItem.y += wItem.vy;
-
-      wItem.alpha += (wItem.baseAlpha - wItem.alpha) * 0.055;
-      wItem.glow *= 0.945;
-      wItem.scalePop *= 0.91;
-
-      const twinkle = 0.88 + 0.12 * Math.sin(now * 0.0018 + wItem.phase);
-      const finalAlpha = Math.min(1, wItem.alpha * twinkle + wItem.glow * 0.25);
-      const size = wItem.fontSize * (1 + wItem.scalePop);
-
-      loveCtx.save();
-      loveCtx.font = `${wItem.isUzbek ? 600 : 500} ${size.toFixed(2)}px ${wordFontFamily}`;
-      if (wItem.isUzbek || wItem.glow > 0.08) {
-        loveCtx.shadowColor = `rgba(248, 214, 138, ${(wItem.isUzbek ? 0.55 : 0) + wItem.glow * 0.75})`;
-        loveCtx.shadowBlur = (wItem.isUzbek ? 10 : 0) + wItem.glow * 14;
-      }
-      loveCtx.fillStyle = `rgba(${wItem.color}, ${finalAlpha.toFixed(3)})`;
-      loveCtx.fillText(wItem.text, wItem.x, wItem.y);
-      loveCtx.restore();
-    }
-
-    // Starlight burst sparkles
-    for (let i = loveBursts.length - 1; i >= 0; i--) {
-      const p = loveBursts[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.965;
-      p.vy *= 0.965;
-      p.spin += p.vSpin;
-      p.alpha -= p.decay;
-      if (p.alpha > 0.01) {
-        drawOverlayStar(p.x, p.y, p.size, p.spin, p.color, p.alpha);
-      } else {
-        loveBursts.splice(i, 1);
-      }
-    }
-
-    loveRafId = requestAnimationFrame(renderLoveOverlay);
   }
 
   function openLoveOverlay() {
     if (overlayOpen) return;
-    initAudio();
     overlayOpen = true;
-    loveOpenTime = performance.now();
-    loveBursts.length = 0;
-    loveRipples.length = 0;
-    resizeLoveCanvas(false);
-    loveOverlay.classList.add('open');
-    loveOverlay.setAttribute('aria-hidden', 'false');
-    playChord([293.66, 369.99, 440.00, 587.33, 739.99, 880.00], 0.095, 0.115, 3.6);
-    if (loveRafId) cancelAnimationFrame(loveRafId);
-    loveRafId = requestAnimationFrame(renderLoveOverlay);
+    stopMainLoop();
+    sevOverlay.classList.add('open');
+    sevOverlay.setAttribute('aria-hidden', 'false');
+    buildSevWords();
+    lastSevFrame = 0;
+    sevRafId = requestAnimationFrame(renderSevOverlay);
+    startOverlayMusic();
   }
 
   function closeLoveOverlay() {
     if (!overlayOpen) return;
     overlayOpen = false;
-    loveOverlay.classList.remove('open');
-    loveOverlay.setAttribute('aria-hidden', 'true');
-    if (loveRafId) {
-      cancelAnimationFrame(loveRafId);
-      loveRafId = 0;
+    sevOverlay.classList.remove('open');
+    sevOverlay.setAttribute('aria-hidden', 'true');
+    if (sevRafId) {
+      cancelAnimationFrame(sevRafId);
+      sevRafId = 0;
     }
+    stopOverlayMusic();
+    startMainLoop();
   }
 
-  loveCloseBtn.addEventListener('click', (e) => {
+  sevX.addEventListener('click', (e) => {
     e.stopPropagation();
     closeLoveOverlay();
   });
 
-  loveCanvas.addEventListener('pointerdown', (e) => {
+  sevOverlay.addEventListener('click', (e) => {
     e.stopPropagation();
-    triggerLoveBurst(e.clientX, e.clientY);
+    if (e.target === sevX) return;
+    sevBoostUntil = performance.now() + 1500;
   });
 
-  loveOverlay.addEventListener('click', (e) => {
-    e.stopPropagation();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopMainLoop();
+      if (sevRafId) {
+        cancelAnimationFrame(sevRafId);
+        sevRafId = 0;
+      }
+    } else if (overlayOpen) {
+      lastSevFrame = 0;
+      if (!sevRafId) sevRafId = requestAnimationFrame(renderSevOverlay);
+    } else {
+      startMainLoop();
+    }
   });
 
   window.addEventListener('resize', () => {
     resize();
     if (overlayOpen) {
-      resizeLoveCanvas(true);
+      buildSevWords();
     }
   });
+
   resize();
   showBeat(0, false);
-  requestAnimationFrame(render);
-})();
-</script>
-<style>
-#sevOverlay{position:fixed;inset:0;z-index:999;display:none;overflow:hidden;
- background:radial-gradient(ellipse at 50% 40%,#7a1030 0%,#4a081d 55%,#2b0410 100%)}
-#sevOverlay canvas{position:absolute;inset:0}
-#sevOverlay .cap{position:absolute;left:0;right:0;bottom:34px;z-index:2;text-align:center;
- color:#ffd9e2;font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.6;padding:0 26px;
- text-shadow:0 2px 14px rgba(0,0,0,.7)}
-#sevOverlay .x{position:absolute;top:20px;right:20px;z-index:3;width:42px;height:42px;border-radius:50%;
- border:1px solid rgba(255,217,226,.4);background:rgba(0,0,0,.25);color:#ffd9e2;font-size:18px;cursor:pointer}
-</style>
-<div id="sevOverlay"><canvas id="sevCv"></canvas>
-<button class="x" id="sevX">✕</button>
-<div class="cap">Qaysi tilda aytsam ham, ma’nosi bitta:<br>seni sevaman, Sevinch. 30.12</div></div>
-<script>
-(function(){
- const PH=["Men seni sevaman","I love you","사랑해","Seni seviyorum","أحبك","Je t'aime","Te amo","Ich liebe dich","Ti amo","Eu te amo","愛してる","我爱你","دوستت دارم","Volim te","Te iubesc","Szeretlek","Milujem ťa","Kocham cię","Ik hou van je","Jeg elsker dig","Jag älskar dig","Rakastan sinua","Σ' αγαπώ","אני אוהב אותך","Anh yêu em","Aku cinta kamu","Mahal kita","ฉันรักคุณ","Nakupenda","Minä rakastan sinua","Es tevi mīlu","Aš tave myliu","Я тебя люблю","Мен сені сүйемін","Obicham te","Miluji tě","Ma armastan sind"];
- const ov=document.getElementById('sevOverlay'),cv=document.getElementById('sevCv'),ctx=cv.getContext('2d');
- let W,H,words=[],raf=null,actx=null,musicTimer=null;
- const COLORS=['#ff5c7a','#ff8fa3','#ffd9e2','#e0225f','#ffb3c2','#fff0f3'];
- function build(){W=cv.width=innerWidth;H=cv.height=innerHeight;words=[];
-  for(let i=0;i<300;i++){const name=i%6===0;
-   words.push({x:Math.random()*W,y:Math.random()*H,
-    t:name?'Sevinch':PH[Math.floor(Math.random()*PH.length)],
-    s:name?15+Math.random()*16:11+Math.random()*22,
-    c:name?'#fff0f3':COLORS[Math.floor(Math.random()*COLORS.length)],
-    a:.35+Math.random()*.65,v:.12+Math.random()*.35,ph:Math.random()*7});}}
- function draw(now){ctx.clearRect(0,0,W,H);ctx.textAlign='center';
-  for(const w of words){w.y-=w.v;if(w.y<-30){w.y=H+30;w.x=Math.random()*W;}
-   const x=w.x+Math.sin(now/1600+w.ph)*8;
-   ctx.globalAlpha=w.a*(0.75+0.25*Math.sin(now/900+w.ph));
-   ctx.font='italic '+w.s+'px Georgia,serif';ctx.fillStyle=w.c;ctx.fillText(w.t,x,w.y);}
-  ctx.globalAlpha=1;raf=requestAnimationFrame(draw);}
- function note(f,t,dur,vol){const o=actx.createOscillator(),g=actx.createGain(),o2=actx.createOscillator(),g2=actx.createGain();
-  o.type='sine';o.frequency.value=f;o2.type='triangle';o2.frequency.value=f*2;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);
-  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  g2.gain.setValueAtTime(vol*.25,t);g2.gain.exponentialRampToValueAtTime(.0001,t+dur*.6);
-  o.connect(g).connect(actx.destination);o2.connect(g2).connect(actx.destination);
-  o.start(t);o.stop(t+dur+.1);o2.start(t);o2.stop(t+dur);}
- function music(){actx=actx||new(window.AudioContext||window.webkitAudioContext)();
-  if(actx.state==='suspended')actx.resume();
-  const chords=[[220,261.63,329.63,440],[174.61,220,261.63,349.23],[130.81,196,261.63,392],[196,246.94,293.66,392]];
-  let bar=0;
-  function playBar(){const t=actx.currentTime+.05,ch=chords[bar%4];
-   note(ch[0]/2,t,3.6,.10);
-   ch.forEach((f,i)=>note(f,t+i*.42,2.6,.055));
-   note(ch[3]*2,t+1.7,2.2,.035);bar++;}
-  playBar();musicTimer=setInterval(playBar,3400);}
- function open(){ov.style.display='block';build();raf=requestAnimationFrame(draw);music();}
- function close(){ov.style.display='none';cancelAnimationFrame(raf);clearInterval(musicTimer);}
- document.getElementById('sevX').addEventListener('click',e=>{e.stopPropagation();close();});
- ov.addEventListener('click',e=>{if(e.target.id==='sevX')return;
-  for(const w of words){w.v=.6+Math.random()*1.4;setTimeout(()=>w.v=.12+Math.random()*.35,1600);}});
- const obs=new MutationObserver(()=>{
-  document.querySelectorAll('button').forEach(b=>{
-   if(b.textContent.trim()==='Oxirgisi'&&!b.dataset.sevHook){b.dataset.sevHook='1';
-    b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();open();},true);}});});
- obs.observe(document.body,{childList:true,subtree:true});
- addEventListener('resize',()=>{if(ov.style.display==='block')build();});
+  startMainLoop();
 })();
 </script>
 </body>
