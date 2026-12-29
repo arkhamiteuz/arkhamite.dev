@@ -1784,7 +1784,7 @@
 <div id="sev2"><canvas id="sev2cv"></canvas>
 <div class="hint2">Har bir so‘zga tegib ko‘r</div>
 <button class="x2" id="sev2x">✕</button>
-<div class="cap2" id="sev2cap"></div><audio id="sev2song" src="https://priznanie.up.railway.app/song.mp3" loop preload="auto"></audio></div>
+<div class="cap2" id="sev2cap"></div><iframe id="sev2frame" title="Sevinch" allow="autoplay" style="position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;background:#1c0210"></iframe><audio id="sev2song" src="https://priznanie.up.railway.app/song.mp3" loop preload="auto"></audio></div>
 <script>
 (function(){
  const LOVE=[['Men seni sevaman',"O‘zbekcha"],['I love you','English'],['사랑해','한국어'],['Seni seviyorum','Türkçe'],['أحبك','العربية'],["Je t'aime",'Français'],['Te amo','Español'],['Ich liebe dich','Deutsch'],['Ti amo','Italiano'],['Eu te amo','Português'],['愛してる','日本語'],['我爱你','中文'],['دوستت دارم','فارسی'],['Я тебя люблю','Русский'],['Мен сені сүйемін','Қазақша'],['Səni sevirəm','Azərbaycanca'],['Я тебе кохаю','Українська'],['Kocham cię','Polski'],['Miluji tě','Čeština'],['Обичам те','Български'],['Te iubesc','Română'],['Szeretlek','Magyar'],['Ik hou van jou','Nederlands'],['Jag älskar dig','Svenska'],['Jeg elsker deg','Norsk'],['Minä rakastan sinua','Suomi'],['Ma armastan sind','Eesti'],['Es tevi mīlu','Latviešu'],['Aš tave myliu','Lietuvių'],["Σ' αγαπώ",'Ελληνικά'],['ฉันรักคุณ','ไทย'],['Aku cinta kamu','Bahasa Indonesia'],['Nakupenda','Kiswahili'],['Volim te','Hrvatski'],['Anh yêu em','Tiếng Việt'],['Mahal kita','Filipino'],['მიყვარხარ','ქართული'],['Ես քեզ սիրում եմ','Հայերեն'],['Ман туро дӯст медорам','Тоҷикӣ'],['Мин сине яратам','Татарча']];
@@ -1901,10 +1901,13 @@
   let bar=0;const play=()=>{const t=actx.currentTime+.05,ch=chords[bar++%4];
    note(ch[0]/2,t,3.6,.09);ch.forEach((f,i)=>note(f,t+i*.42,2.6,.05));note(ch[3]*2,t+1.7,2.2,.03);};
   play();musicTimer=setInterval(play,3400);}
- function open(){ov.style.display='block';makeSprites();build();
-  fromShape='scatter';startStage(0);raf=requestAnimationFrame(draw);music();}
+ function open(){ov.style.display='block';
+  const fr=document.getElementById('sev2frame');
+  if(!fr.src)fr.src='https://priznanie.up.railway.app/U2V2aW5jaA';
+  document.querySelector('#sev2 .hint2').style.display='none';
+  cap.style.display='none';}
  function close(){ov.style.display='none';cancelAnimationFrame(raf);
-  clearInterval(musicTimer);clearInterval(capTimer);const s=document.getElementById('sev2song');s.pause();focusP=null;zoomTarget=1;zoomAmt=1;}
+  clearInterval(musicTimer);clearInterval(capTimer);const s=document.getElementById('sev2song');s.pause();document.getElementById('sev2frame').removeAttribute('src');focusP=null;zoomTarget=1;zoomAmt=1;}
  document.getElementById('sev2x').addEventListener('click',e=>{e.stopPropagation();close();});
  ov.addEventListener('click',e=>{if(e.target.id==='sev2x')return;
   if(focusP){focusP=null;zoomTarget=1;clearTimeout(focusTimer);return;}
