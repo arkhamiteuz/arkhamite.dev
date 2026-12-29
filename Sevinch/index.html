@@ -1770,5 +1770,138 @@
   startMainLoop();
 })();
 </script>
+<style>
+#sev2{position:fixed;inset:0;z-index:1000;display:none;overflow:hidden;background:#1c0210}
+#sev2 canvas{position:absolute;inset:0}
+#sev2 .hint2{position:absolute;top:34px;left:0;right:0;text-align:center;color:#ffd0dd;
+ font:italic 600 19px Georgia,serif;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#sev2 .cap2{position:absolute;left:0;right:0;bottom:44px;text-align:center;z-index:2;color:#fff;
+ font:italic 600 30px Georgia,serif;text-shadow:0 2px 18px rgba(0,0,0,.7);transition:opacity .5s;padding:0 20px}
+#sev2 .cap2 small{display:block;margin-top:6px;font:600 16px Georgia,serif;color:#ffd0dd}
+#sev2 .x2{position:absolute;top:18px;right:18px;z-index:3;width:42px;height:42px;border-radius:50%;
+ border:1px solid rgba(255,208,221,.45);background:rgba(0,0,0,.25);color:#ffd0dd;font-size:17px;cursor:pointer}
+</style>
+<div id="sev2"><canvas id="sev2cv"></canvas>
+<div class="hint2">Har bir so‘zga tegib ko‘r</div>
+<button class="x2" id="sev2x">✕</button>
+<div class="cap2" id="sev2cap"></div></div>
+<script>
+(function(){
+ const LOVE=[['Men seni sevaman',"O‘zbekcha"],['I love you','English'],['사랑해','한국어'],['Seni seviyorum','Türkçe'],['أحبك','العربية'],["Je t'aime",'Français'],['Te amo','Español'],['Ich liebe dich','Deutsch'],['Ti amo','Italiano'],['Eu te amo','Português'],['愛してる','日本語'],['我爱你','中文'],['دوستت دارم','فارسی'],['Я тебя люблю','Русский'],['Мен сені сүйемін','Қазақша'],['Səni sevirəm','Azərbaycanca'],['Я тебе кохаю','Українська'],['Kocham cię','Polski'],['Miluji tě','Čeština'],['Обичам те','Български'],['Te iubesc','Română'],['Szeretlek','Magyar'],['Ik hou van jou','Nederlands'],['Jag älskar dig','Svenska'],['Jeg elsker deg','Norsk'],['Minä rakastan sinua','Suomi'],['Ma armastan sind','Eesti'],['Es tevi mīlu','Latviešu'],['Aš tave myliu','Lietuvių'],["Σ' αγαπώ",'Ελληνικά'],['ฉันรักคุณ','ไทย'],['Aku cinta kamu','Bahasa Indonesia'],['Nakupenda','Kiswahili'],['Volim te','Hrvatski'],['Anh yêu em','Tiếng Việt'],['Mahal kita','Filipino'],['მიყვარხარ','ქართული'],['Ես քեզ սիրում եմ','Հայերեն'],['Ман туро дӯст медорам','Тоҷикӣ'],['Мин сине яратам','Татарча']];
+ const WORDS=[['Sevinch','mening sevgim'],...LOVE];
+ const ov=document.getElementById('sev2'),cv=document.getElementById('sev2cv'),ctx=cv.getContext('2d'),cap=document.getElementById('sev2cap');
+ const N=760,parts=[],sprites=[];
+ const COLORS=['#ff2e63','#ff5c7a','#ff8fb2','#ffd0dd','#fff5f7'];
+ let W,H,raf=0,t0=0,actx=null,musicTimer=null,capTimer=null,stageIdx=0;
+ // sprites: har ibora x 5 rang
+ function makeSprites(){sprites.length=0;
+  for(const [txt] of WORDS){const row=[];
+   for(const col of COLORS){const c=document.createElement('canvas'),g=c.getContext('2d');
+    g.font='italic 600 44px Georgia,serif';const w=Math.ceil(g.measureText(txt).width)+16;
+    c.width=w;c.height=58;const g2=c.getContext('2d');
+    g2.font='italic 600 44px Georgia,serif';g2.textAlign='center';g2.textBaseline='middle';
+    g2.fillStyle=col;g2.fillText(txt,w/2,30);row.push(c);}
+   sprites.push(row);}}
+ function heartPoint(){const inH=(x,y,z)=>{const a=x*x+2.25*z*z+y*y-1;return a*a*a-(x*x+.1125*z*z)*y*y*y<0;};
+  for(;;){const a=Math.random()*6.283,c=Math.random()*2-1,s=Math.sqrt(1-c*c);
+   const dx=s*Math.cos(a),dy=c,dz=s*Math.sin(a);let lo=0,hi=1.6;
+   for(let n=0;n<14;n++){const m=(lo+hi)/2;inH(dx*m,dy*m,dz*m)?lo=m:hi=m;}
+   if(Math.random()>lo*lo/1.7)continue;
+   const q=lo*(Math.random()<.8?.9+Math.random()*.1:Math.cbrt(Math.random()));
+   const y=dy*q;return[dx*q*.95,(y<0?y*1.17:y)-.04,dz*q];}}
+ function namePoints(){const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
+  c.width=900;c.height=300;g.font='italic 600 200px Georgia,serif';g.textBaseline='middle';
+  const word='Sevinch',gap=26;let tw=0;for(const ch of word)tw+=g.measureText(ch).width+gap;tw-=gap;
+  let cx=(900-tw)/2;for(const ch of word){g.fillText(ch,cx,155);cx+=g.measureText(ch).width+gap;}
+  const d=g.getImageData(0,0,900,300).data,pts=[];
+  const on=(x,y)=>x>=0&&x<900&&d[((y|0)*900+(x|0))*4+3]>128;
+  for(let i=0;i<N;i++){let x,y;do{x=Math.random()*900;y=Math.random()*300;}
+   while(!(on(x,y)&&(!on(x-7,y)||!on(x+7,y)||!on(x,y-7)||!on(x,y+7))));
+   let l=x,m=x;while(on(l-1,y))l--;while(on(m+1,y))m++;
+   const sc=Math.max(.07,Math.min(.38,(m-l)/260));
+   pts.push([(x-450)/430,(150-y)/145,(Math.random()-.5)*.14,sc]);}
+  return pts;}
+ function build(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+  const np=namePoints();parts.length=0;
+  for(let i=0;i<N;i++){const r=Math.random();
+   const wi=r<.13?0:r<.25?1:r<.3?2:r<.35?3:1+(Math.random()*LOVE.length|0);
+   parts.push({wi,ci:Math.random()*COLORS.length|0,
+    scatter:[Math.random()*9.2-4.6,Math.random()*7.2-3.6,Math.random()*8-5],
+    heart:heartPoint(),name:np[i],
+    size:.05+Math.random()*.024,lag:Math.random(),wob:Math.random()*6.28});}}
+ // bosqichlar: [shakl, davomiylik sek, caption]
+ const STAGES=[['heart',9.4,'cycle'],['heart',3.9,'focus'],['heart',3.9,'focus'],['heart',4.1,'focusName'],['heart',2.2,'cycle'],['name',9.3,'finale']];
+ let stageStart=0,fromShape='scatter';
+ function setCap(html){cap.style.opacity=0;setTimeout(()=>{cap.innerHTML=html;cap.style.opacity=1;},260);}
+ function startStage(i){stageIdx=i%STAGES.length;stageStart=performance.now();
+  const [shape,dur,mode]=STAGES[stageIdx];
+  clearInterval(capTimer);
+  if(mode==='cycle'){let ci=Math.random()*LOVE.length|0;
+   const show=()=>{const p=LOVE[ci++%LOVE.length];setCap(p[0]+'<small>'+p[1]+'</small>');};
+   show();capTimer=setInterval(show,2700);}
+  else if(mode==='focus'){const p=LOVE[Math.random()*LOVE.length|0];setCap(p[0]+'<small>'+p[1]+'</small>');}
+  else if(mode==='focusName'){setCap('Sevinch<small>mening sevgim</small>');}
+  else setCap('40 tilda sevaman<small>30.12 · tanishgan kunimiz</small>');
+ }
+ const inOut=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+ function draw(now){raf=requestAnimationFrame(draw);
+  const [shape,dur]=STAGES[stageIdx];
+  let el=(now-stageStart)/1000;
+  if(el>dur){fromShape=shape;startStage(stageIdx+1);el=0;}
+  const morphDur=shape==='name'?2.4:2.8;
+  // fon
+  const grd=ctx.createRadialGradient(W/2,H*.46,40,W/2,H*.46,Math.max(W,H)*.75);
+  grd.addColorStop(0,'#a3024c');grd.addColorStop(.45,'#5c0230');grd.addColorStop(1,'#1c0210');
+  ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+  const yaw=shape==='name'?Math.sin(now/1400)*.22:now/2600;
+  const beat=shape==='heart'?1+.035*Math.pow(Math.max(0,Math.sin(now/212)),6):1;
+  const scale=Math.min(W,H)*.36*beat*(shape==='name'?1.06:1);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw);
+  const sorted=parts.map(p=>{
+    const pr=Math.max(0,Math.min(1,(el-p.lag*morphDur*.55)/morphDur)),e=inOut(pr);
+    const a=p[fromShape],b=p[shape];
+    let x=a[0]+(b[0]-a[0])*e,y=a[1]+(b[1]-a[1])*e,z=a[2]+(b[2]-a[2])*e;
+    const wob=Math.sin(pr*Math.PI)*.4;
+    x+=Math.cos(p.wob)*wob;y+=Math.sin(p.wob*1.7)*wob*.5;z+=Math.sin(p.wob)*wob;
+    const rx=x*cy+z*sy,rz=z*cy-x*sy;
+    return{p,rx,y,rz,e};
+  }).sort((m,n)=>m.rz-n.rz);
+  for(const {p,rx,y,rz,e} of sorted){
+    const persp=3.4/(3.4-rz*.55);
+    const sx=W/2+rx*scale*persp,sy2=H*.46-y*scale*persp;
+    const spr=sprites[shape==='name'&&WORDS[p.wi][0].length>9?0:p.wi][p.ci];
+    const hgt=p.size*scale*1.45*persp*(shape==='name'?(p.name[3]*1.9):1);
+    const wid=hgt*spr.width/spr.height;
+    if(sx<-wid||sx>W+wid||sy2<-40||sy2>H+40)continue;
+    const front=Math.max(0,Math.min(1,(rz+.75)/1.5));
+    ctx.globalAlpha=shape==='name'?.95:(.18+.55*front)*(.35+.65*e);
+    ctx.drawImage(spr,sx-wid/2,sy2-hgt/2,wid,hgt);
+  }
+  ctx.globalAlpha=1;}
+ function note(f,t,dur,vol){const o=actx.createOscillator(),g=actx.createGain();
+  o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.1);}
+ function music(){actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended')actx.resume();
+  const chords=[[220,261.63,329.63,440],[174.61,220,261.63,349.23],[130.81,196,261.63,392],[196,246.94,293.66,392]];
+  let bar=0;const play=()=>{const t=actx.currentTime+.05,ch=chords[bar++%4];
+   note(ch[0]/2,t,3.6,.09);ch.forEach((f,i)=>note(f,t+i*.42,2.6,.05));note(ch[3]*2,t+1.7,2.2,.03);};
+  play();musicTimer=setInterval(play,3400);}
+ function open(){ov.style.display='block';makeSprites();build();
+  fromShape='scatter';startStage(0);raf=requestAnimationFrame(draw);music();}
+ function close(){ov.style.display='none';cancelAnimationFrame(raf);
+  clearInterval(musicTimer);clearInterval(capTimer);}
+ document.getElementById('sev2x').addEventListener('click',e=>{e.stopPropagation();close();});
+ ov.addEventListener('click',e=>{if(e.target.id==='sev2x')return;
+  fromShape=STAGES[stageIdx][0];startStage(stageIdx+1);});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b&&b.textContent.trim()==='Oxirgisi'){e.stopPropagation();e.preventDefault();open();}
+ },true);
+ addEventListener('resize',()=>{if(ov.style.display==='block')build();});
+})();
+</script>
 </body>
 </html>
