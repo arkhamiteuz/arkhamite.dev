@@ -26,12 +26,12 @@ body{background:#07060b;color:#fff3e2;font-family:Georgia,serif;overflow:hidden;
 <canvas id="cv"></canvas><div class="glow"></div>
 <div class="top">
  <div class="k">30-dekabr · yarim tun</div>
- <h1>Sevinch, isming <em>40 tilda</em> “sevaman” deb yozilgan.<br>Har bir so‘zga tegib ko‘r.</h1>
+ <h1 id="stageText">Sevinch, senga bir narsa aytmoqchiman…</h1>
 </div>
-<div class="bottom">
+<div class="bottom" id="bottom" style="opacity:0;transition:opacity 1.2s">
  <div class="date">30.12 ❤</div>
  <p>Tanishgan kunimiz muborak. Qaysi tilda aytsam ham,<br>ma’nosi bitta: <em>seni sevaman</em>.</p>
- <div class="hint">Ekranga teg — so‘zlar jonlanadi</div>
+ <div class="hint" id="hint">Davom etish uchun ekranga teg</div>
 </div>
 <script>
 const PHRASES=[
@@ -44,7 +44,7 @@ const PHRASES=[
  "Ndinokuda","Mo ni ifẹ rẹ","Ina son ki","Ngiyakuthanda"
 ];
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-let W,H,parts=[],stars=[],t0=performance.now(),burst=0;
+let W,H,parts=[],stars=[],t0=performance.now(),burst=0,stage=0,finaleAt=0;
 const COLORS=['#ffd9a0','#ffb3a7','#fff3e2','#f7c8d8','#ffe9c9'];
 function build(){
  W=cv.width=innerWidth;H=cv.height=innerHeight;
@@ -53,7 +53,7 @@ function build(){
  o.font='italic 700 215px Georgia,serif';o.textAlign='center';o.textBaseline='middle';
  o.fillStyle='#fff';o.fillText('Sevinch',500,168);
  const img=o.getImageData(0,0,1000,320).data,pts=[];
- const step=8;
+ const step=24;
  for(let y=0;y<320;y+=step)for(let x=0;x<1000;x+=step)
    if(img[(y*1000+x)*4+3]>120)pts.push([x,y]);
  const scale=Math.min(W*0.96/1000,H*0.42/320);
@@ -62,7 +62,7 @@ function build(){
    tx:ox+p[0]*scale,ty:oy+p[1]*scale,
    x:Math.random()*W,y:Math.random()*H,
    word:PHRASES[i%PHRASES.length],
-   size:9+Math.random()*5.5,
+   size:8+Math.random()*3,
    color:COLORS[i%COLORS.length],
    ph:Math.random()*7,delay:Math.random()*900
  }));
@@ -74,14 +74,14 @@ function draw(now){
  for(const s of stars){s.p+=.01;ctx.globalAlpha=.2+Math.abs(Math.sin(s.p))*.5;ctx.fillStyle='#fff3e2';
   ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();}
  ctx.textAlign='center';ctx.textBaseline='middle';
- const el=now-t0;
+ const el=finaleAt?now-finaleAt:0;
  for(const p of parts){
   const k=Math.max(0,Math.min(1,(el-p.delay)/2200));
   const e=1-Math.pow(1-k,3);
   const fx=Math.sin(now/1400+p.ph)*3,fy=Math.cos(now/1700+p.ph)*3;
   const bx=burst?Math.sin(p.ph*9)*burst*46:0,by=burst?Math.cos(p.ph*7)*burst*46:0;
   const x=p.x+(p.tx-p.x)*e+fx*e+bx,y=p.y+(p.ty-p.y)*e+fy*e+by;
-  ctx.globalAlpha=.25+.75*e;
+  ctx.globalAlpha=finaleAt?(.3+.7*e):.16;
   ctx.font='italic '+p.size+'px Georgia,serif';
   ctx.fillStyle=p.color;
   ctx.fillText(p.word,x,y);
@@ -101,9 +101,23 @@ function hearts(n){for(let k=0;k<n;k++){const s=document.createElement('div');s.
  s.textContent=Math.random()<.5?'♡':'❤';s.style.left=(4+Math.random()*92)+'vw';
  s.style.fontSize=(15+Math.random()*26)+'px';s.style.animationDuration=(3+Math.random()*2.8)+'s';
  s.style.opacity=.55+Math.random()*.45;document.body.appendChild(s);setTimeout(()=>s.remove(),6500);}}
-addEventListener('click',()=>{burst=1;note();hearts(18);
- for(const p of parts)p.word=PHRASES[Math.floor(Math.random()*PHRASES.length)];});
-setTimeout(()=>hearts(24),2600);
+const STAGES=[
+ "Sevinch, senga bir narsa aytmoqchiman…",
+ "Adabiyotda buni <em>tasodif</em> deyishadi.<br>Falsafada — <em>taqdir</em>.",
+ "Nutritsiologiyada esa organizm yetishmayotganini izlaydi.<br>Men seni topdim — va tinchlandim.",
+ "Endi qara: isming <em>40 tilda</em> “sevaman” deb yozilgan."
+];
+addEventListener('click',()=>{
+ if(stage<STAGES.length-1){stage++;note();hearts(6);
+   document.getElementById('stageText').innerHTML=STAGES[stage];
+   if(stage===STAGES.length-1){
+     finaleAt=performance.now();burst=0;hearts(30);
+     document.getElementById('bottom').style.opacity=1;
+     document.getElementById('hint').textContent='Ekranga teg — so‘zlar jonlanadi';
+   }
+ }else{burst=1;note();hearts(18);
+   for(const p of parts)p.word=PHRASES[Math.floor(Math.random()*PHRASES.length)];}
+});
 </script>
 </body>
 </html>
