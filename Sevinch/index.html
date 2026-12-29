@@ -1784,7 +1784,7 @@
 <div id="sev2"><canvas id="sev2cv"></canvas>
 <div class="hint2">Har bir so‘zga tegib ko‘r</div>
 <button class="x2" id="sev2x">✕</button>
-<div class="cap2" id="sev2cap"></div></div>
+<div class="cap2" id="sev2cap"></div><audio id="sev2song" src="https://priznanie.up.railway.app/song.mp3" loop preload="auto"></audio></div>
 <script>
 (function(){
  const LOVE=[['Men seni sevaman',"O‘zbekcha"],['I love you','English'],['사랑해','한국어'],['Seni seviyorum','Türkçe'],['أحبك','العربية'],["Je t'aime",'Français'],['Te amo','Español'],['Ich liebe dich','Deutsch'],['Ti amo','Italiano'],['Eu te amo','Português'],['愛してる','日本語'],['我爱你','中文'],['دوستت دارم','فارسی'],['Я тебя люблю','Русский'],['Мен сені сүйемін','Қазақша'],['Səni sevirəm','Azərbaycanca'],['Я тебе кохаю','Українська'],['Kocham cię','Polski'],['Miluji tě','Čeština'],['Обичам те','Български'],['Te iubesc','Română'],['Szeretlek','Magyar'],['Ik hou van jou','Nederlands'],['Jag älskar dig','Svenska'],['Jeg elsker deg','Norsk'],['Minä rakastan sinua','Suomi'],['Ma armastan sind','Eesti'],['Es tevi mīlu','Latviešu'],['Aš tave myliu','Lietuvių'],["Σ' αγαπώ",'Ελληνικά'],['ฉันรักคุณ','ไทย'],['Aku cinta kamu','Bahasa Indonesia'],['Nakupenda','Kiswahili'],['Volim te','Hrvatski'],['Anh yêu em','Tiếng Việt'],['Mahal kita','Filipino'],['მიყვარხარ','ქართული'],['Ես քեզ սիրում եմ','Հայերեն'],['Ман туро дӯст медорам','Тоҷикӣ'],['Мин сине яратам','Татарча']];
@@ -1793,6 +1793,7 @@
  const N=760,parts=[],sprites=[];
  const COLORS=['#ff2e63','#ff5c7a','#ff8fb2','#ffd0dd','#fff5f7'];
  let W,H,raf=0,t0=0,actx=null,musicTimer=null,capTimer=null,stageIdx=0;
+ let focusP=null,zoomAmt=1,zoomTarget=1,projections=[],focusTimer=null;
  // sprites: har ibora x 5 rang
  function makeSprites(){sprites.length=0;
   for(const [txt] of WORDS){const row=[];
@@ -1866,15 +1867,21 @@
     const rx=x*cy+z*sy,rz=z*cy-x*sy;
     return{p,rx,y,rz,e};
   }).sort((m,n)=>m.rz-n.rz);
-  for(const {p,rx,y,rz,e} of sorted){
+  zoomAmt+=(zoomTarget-zoomAmt)*.045;
+  const base=sorted.map(({p,rx,y,rz,e})=>{
     const persp=3.4/(3.4-rz*.55);
-    const sx=W/2+rx*scale*persp,sy2=H*.46-y*scale*persp;
+    return{p,rz,e,persp,bx:W/2+rx*scale*persp,by:H*.46-y*scale*persp};});
+  projections=base;
+  const fp=focusP?base.find(b=>b.p===focusP):null;
+  const fx=fp?fp.bx:W/2,fy=fp?fp.by:H*.46;
+  for(const {p,rz,e,persp,bx,by} of base){
+    const sx=W/2+(bx-fx)*zoomAmt,sy2=H*.46+(by-fy)*zoomAmt;
     const spr=sprites[shape==='name'&&WORDS[p.wi][0].length>9?0:p.wi][p.ci];
-    const hgt=p.size*scale*1.45*persp*(shape==='name'?(p.name[3]*1.9):1);
+    const hgt=p.size*scale*1.45*persp*zoomAmt*(shape==='name'?(p.name[3]*1.9):1);
     const wid=hgt*spr.width/spr.height;
     if(sx<-wid||sx>W+wid||sy2<-40||sy2>H+40)continue;
     const front=Math.max(0,Math.min(1,(rz+.75)/1.5));
-    ctx.globalAlpha=shape==='name'?.95:(.18+.55*front)*(.35+.65*e);
+    ctx.globalAlpha=(p===focusP?1:shape==='name'?.95:(.18+.55*front)*(.35+.65*e))*(focusP&&p!==focusP?.45:1);
     ctx.drawImage(spr,sx-wid/2,sy2-hgt/2,wid,hgt);
   }
   ctx.globalAlpha=1;}
@@ -1883,7 +1890,12 @@
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);
   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur+.1);}
- function music(){actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+ function music(){const song=document.getElementById('sev2song');
+  song.currentTime=0;const pr=song.play();
+  if(pr)pr.catch(()=>piano());
+  song.onerror=()=>piano();
+  return;}
+ function piano(){actx=actx||new(window.AudioContext||window.webkitAudioContext)();
   if(actx.state==='suspended')actx.resume();
   const chords=[[220,261.63,329.63,440],[174.61,220,261.63,349.23],[130.81,196,261.63,392],[196,246.94,293.66,392]];
   let bar=0;const play=()=>{const t=actx.currentTime+.05,ch=chords[bar++%4];
@@ -1892,10 +1904,18 @@
  function open(){ov.style.display='block';makeSprites();build();
   fromShape='scatter';startStage(0);raf=requestAnimationFrame(draw);music();}
  function close(){ov.style.display='none';cancelAnimationFrame(raf);
-  clearInterval(musicTimer);clearInterval(capTimer);}
+  clearInterval(musicTimer);clearInterval(capTimer);const s=document.getElementById('sev2song');s.pause();focusP=null;zoomTarget=1;zoomAmt=1;}
  document.getElementById('sev2x').addEventListener('click',e=>{e.stopPropagation();close();});
  ov.addEventListener('click',e=>{if(e.target.id==='sev2x')return;
-  fromShape=STAGES[stageIdx][0];startStage(stageIdx+1);});
+  if(focusP){focusP=null;zoomTarget=1;clearTimeout(focusTimer);return;}
+  let best=null,bd=1e9;
+  for(const b of projections){const d=Math.hypot(b.bx-e.clientX,b.by-e.clientY);
+   if(d<bd){bd=d;best=b;}}
+  if(best&&bd<170){focusP=best.p;zoomTarget=3.4;
+   const w=WORDS[focusP.wi];setCap(w[0]+'<small>'+w[1]+'</small>');
+   clearTimeout(capTimer);
+   focusTimer=setTimeout(()=>{focusP=null;zoomTarget=1;},4200);}
+  else{fromShape=STAGES[stageIdx][0];startStage(stageIdx+1);}});
  document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(b&&b.textContent.trim()==='Oxirgisi'){e.stopPropagation();e.preventDefault();open();}
