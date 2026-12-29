@@ -626,8 +626,8 @@
     left: 50%;
     top: 47%;
     transform: translate(-50%, -50%);
-    width: clamp(88px, 24vw, 134px);
-    height: clamp(82px, 22vw, 124px);
+    width: clamp(62px, 17vw, 94px);
+    height: clamp(58px, 16vw, 88px);
     z-index: 2;
     pointer-events: none;
     display: flex;
@@ -1635,10 +1635,10 @@
     sevH = sevCv.height = window.innerHeight;
     sevCtx.setTransform(1, 0, 0, 1, 0, 0);
     sevWords = [];
-    const wordCount = 150;
+    const wordCount = 230;
     for (let i = 0; i < wordCount; i++) {
       const isName = i % 6 === 0;
-      const size = Math.round(isName ? 20 + Math.random() * 18 : 15 + Math.random() * 23);
+      const size = Math.round(isName ? 13 + Math.random() * 12 : 10 + Math.random() * 15);
       sevWords.push({
         x: Math.random() * sevW,
         y: Math.random() * sevH,
